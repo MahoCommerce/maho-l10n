@@ -12,6 +12,12 @@ on:
     paths:
       - 'en_US/**'
 
+# The upload and the publish never run at the same time, so the translations that the
+# publish downloads belong to the en_US files that it checked.
+concurrency:
+  group: crowdin
+  cancel-in-progress: false
+
 jobs:
   upload-sources:
     runs-on: ubuntu-latest

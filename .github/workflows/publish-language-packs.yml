@@ -12,8 +12,16 @@ on:
         type: boolean
         default: false
 
+# The upload and the publish never run at the same time, so the translations that the
+# publish downloads belong to the en_US files that it checked.
+concurrency:
+  group: crowdin
+  cancel-in-progress: false
+
 jobs:
   publish:
+    # Crowdin has the sources of main only.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Needed so the Crowdin sync step can commit translation updates to this repo.
     permissions:
