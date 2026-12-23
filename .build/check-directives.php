@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Find translations that do not keep the {{...}} directives of their source.
+ * Find translations that do not keep the {{...}} directives of their source, and email templates
+ * without their <!--@subject ... @--> line.
  *
  * Usage: php .build/check-directives.php [locale ...]
  * Without a locale, the script checks every locale folder.
@@ -52,6 +53,15 @@ function difference(array $expected, array $actual): string
     return implode('; ', $parts);
 }
 
+/**
+ * The Regex Content Processor app of Crowdin turns the subject line into an element for the
+ * translation, and back in the export. Maho reads the subject only from the comment, on one line.
+ */
+function hasSubject(string $template): bool
+{
+    return preg_match('/<!--@subject\s*\S.*?\s*@-->/u', $template) === 1;
+}
+
 function report(string $file, string $message): void
 {
     echo '::error file=' . $file . '::' . str_replace(["\r", "\n"], ' ', $message) . "\n";
@@ -85,8 +95,14 @@ foreach ($locales as $locale) {
         if (!is_file($file)) {
             continue;
         }
-        $expected = directives((string) file_get_contents("en_US/{$template}"));
-        $actual = directives((string) file_get_contents($file));
+        $source = (string) file_get_contents("en_US/{$template}");
+        $translation = (string) file_get_contents($file);
+        if (hasSubject($source) && !hasSubject($translation)) {
+            report($file, 'missing <!--@subject ... @--> line, check the Regex Content Processor app in Crowdin');
+            $errors++;
+        }
+        $expected = directives($source);
+        $actual = directives($translation);
         if ($expected !== $actual) {
             report($file, difference($expected, $actual));
             $errors++;
@@ -113,7 +129,7 @@ foreach ($locales as $locale) {
 }
 
 if ($errors) {
-    echo "Found {$errors} translations that do not keep the {{...}} directives of the source. Fix them in Crowdin.\n";
+    echo "Found {$errors} translations that do not keep the {{...}} directives or the subject line of the source. Fix them in Crowdin.\n";
     exit(1);
 }
-echo 'All translations keep the {{...}} directives of the source in: ' . implode(' ', $locales) . "\n";
+echo 'All translations keep the {{...}} directives and the subject lines of the source in: ' . implode(' ', $locales) . "\n";
