@@ -34,7 +34,7 @@ Two workflows split the two directions:
   - Export: find `<div id="email-subject">\s*(.*?)\s*</div>`, replace with `<!--@subject $1 @-->`
 - **`.build/check-directives.php`** — Runs after the decode and stops the publish when a translation does not keep the `{{...}}` directives of its source (email templates, and the CSV rows that contain a directive), or when a template lost its `@subject` line. Fix the strings it reports in Crowdin, then run the publish again. Run it locally with `php .build/check-directives.php [locale ...]`.
 
-Each generated package is named `mahocommerce/maho-language-<locale lowercased>`, type `maho-module`, requiring `mahocommerce/maho:*`.
+Each generated package is named `mahocommerce/maho-language-<locale lowercased>`, type `maho-module`, requiring at least the last released Maho series, for example `mahocommerce/maho: >=26.11 || dev-main`. The publish workflow reads it from the releases of `MahoCommerce/maho`. `en_US` comes from the `main` branch of Maho, so `.build/check-released-templates.sh` stops the publish when the email templates are not the ones of that release. Publish after each feature release. The input `ignore_template_changes` skips this check.
 
 ### How this interacts with `maho-infrastructure`
 

@@ -7,6 +7,10 @@ on:
         description: 'Space-separated locales to publish (e.g. "de_DE fr_FR"), or "all"'
         required: false
         default: 'all'
+      ignore_template_changes:
+        description: 'Publish even if the email templates are not the ones of the last Maho release'
+        type: boolean
+        default: false
 
 jobs:
   publish:
@@ -35,6 +39,27 @@ jobs:
       - name: Get current date
         id: date
         run: echo "DATE=$(date +'%y.%-m.%-d')" >> "$GITHUB_OUTPUT"
+
+      # Each pack requires at least the last released Maho series (26.11.4 -> 26.11).
+      - name: Get the last Maho release
+        id: maho
+        env:
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release list -R MahoCommerce/maho --exclude-drafts --exclude-pre-releases --limit 100 \
+            --json tagName --jq '.[].tagName' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          echo "TAG=${tag}" >> "$GITHUB_OUTPUT"
+          echo "VERSION=${tag%.*}" >> "$GITHUB_OUTPUT"
+          echo "Last Maho release: ${tag}, minimum version of the packs: ${tag%.*}"
+
+      # en_US comes from the main branch of Maho. A template of the next version can
+      # break the emails of the released one. A new CSV string is harmless.
+      - name: Check that the email templates are the released ones
+        if: ${{ !inputs.ignore_template_changes }}
+        env:
+          TAG: ${{ steps.maho.outputs.TAG }}
+        run: .build/check-released-templates.sh "$TAG"
 
       # Pull the latest translations from Crowdin (uses the runner's preinstalled
       # Node/npm). en_US sources are pushed up daily by the separate "Upload
@@ -75,6 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
           DATE: ${{ steps.date.outputs.DATE }}
+          MAHO_VERSION: ${{ steps.maho.outputs.VERSION }}
           INPUT_LOCALES: ${{ github.event.inputs.locales }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -129,6 +155,7 @@ jobs:
             sed -e "s/{{LOCALE_LC}}/${locale_lc}/g" \
                 -e "s/{{LOCALE}}/${locale}/g" \
                 -e "s/{{LANG_NAME}}/${langname}/g" \
+                -e "s/{{MAHO_VERSION}}/${MAHO_VERSION}/g" \
                 "${TPL}/composer.json.tpl" > "${target}/composer.json"
             sed -e "s/{{LOCALE_LC}}/${locale_lc}/g" \
                 -e "s/{{LOCALE}}/${locale}/g" \

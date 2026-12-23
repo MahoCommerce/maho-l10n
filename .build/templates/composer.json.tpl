@@ -7,6 +7,6 @@
         "AFL-3.0"
     ],
     "require": {
-        "mahocommerce/maho": "*"
+        "mahocommerce/maho": ">={{MAHO_VERSION}} || dev-main"
     }
 }
