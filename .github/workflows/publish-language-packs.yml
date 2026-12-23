@@ -8,9 +8,9 @@ on:
         required: false
         default: 'all'
       tag:
-        description: 'Tag of the packs, starting with the Maho version they need (e.g. "27.1.0"). Empty: update dev-main only'
-        required: false
-        default: ''
+        description: 'Make a version with the date of today, for the last released Maho. Off: update dev-main only'
+        type: boolean
+        default: false
 
 # The upload and the publish never run at the same time, so the translations that the
 # publish downloads belong to the en_US files that it checked.
@@ -48,14 +48,26 @@ jobs:
         id: date
         run: echo "DATE=$(date +'%y.%-m.%-d')" >> "$GITHUB_OUTPUT"
 
-      # The tag 27.1.0 is for Maho 27.1 and later. Without a tag, only dev-main changes,
-      # and it is for the main branch of Maho.
-      - name: Check the tag
+      # A version requires at least the last released Maho series (26.11.4 -> 26.11).
+      # en_US comes from the main branch of Maho, and an email template of the next
+      # version can break the emails of the released one. So a version needs the
+      # released templates. Without a version, only dev-main changes, and it is for the
+      # main branch of Maho.
+      - name: Get the Maho version that the packs require
         id: maho
         env:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
-          TAG: ${{ inputs.tag }}
-        run: .build/check-tag.sh "$TAG" >> "$GITHUB_OUTPUT"
+          MAKE_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ "$MAKE_TAG" != "true" ]; then
+            echo "CONSTRAINT=dev-main" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          release=$(gh release list -R MahoCommerce/maho --exclude-drafts --exclude-pre-releases --limit 100 \
+            --json tagName --jq '.[].tagName' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          .build/check-released-templates.sh "$release"
+          echo "CONSTRAINT=>=${release%.*} || dev-main" >> "$GITHUB_OUTPUT"
 
       # Pull the latest translations from Crowdin (uses the runner's preinstalled
       # Node/npm). en_US sources are pushed up daily by the separate "Upload
@@ -97,7 +109,7 @@ jobs:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
           DATE: ${{ steps.date.outputs.DATE }}
           MAHO_CONSTRAINT: ${{ steps.maho.outputs.CONSTRAINT }}
-          TAG: ${{ inputs.tag }}
+          MAKE_TAG: ${{ inputs.tag }}
           INPUT_LOCALES: ${{ github.event.inputs.locales }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -180,14 +192,14 @@ jobs:
               echo "No changes for ${locale}"
             fi
 
-            if [ -z "$TAG" ]; then
+            if [ "$MAKE_TAG" != "true" ]; then
               echo "No tag for ${locale}, only dev-main."
-            elif git rev-parse "refs/tags/${TAG}" >/dev/null 2>&1; then
-              echo "::warning::Tag ${TAG} already exists for ${locale}, skipping tag."
+            elif git rev-parse "refs/tags/${DATE}" >/dev/null 2>&1; then
+              echo "::warning::Tag ${DATE} already exists for ${locale}, skipping tag."
             else
-              git tag -a "${TAG}" -m "Version ${TAG}"
-              git push origin "${TAG}"
-              echo "Tagged ${locale} with ${TAG}"
+              git tag -a "${DATE}" -m "Version ${DATE}"
+              git push origin "${DATE}"
+              echo "Tagged ${locale} with ${DATE}"
             fi
             cd ..
 
