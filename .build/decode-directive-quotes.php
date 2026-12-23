@@ -7,6 +7,9 @@
  * href="{{store url=&quot;customer/account/confirm/&quot;}}". The Maho template filter reads
  * only " and ' as quotes, so the link breaks.
  *
+ * Also decode the entities of the <!--@subject ... @--> line. The subject of an email is plain text,
+ * so the customer sees an entity such as &amp; as it is.
+ *
  * Usage: php .build/decode-directive-quotes.php
  *
  * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
@@ -34,6 +37,11 @@ foreach (glob('[a-z][a-z]_[A-Z][A-Z]', GLOB_ONLYDIR) ?: [] as $locale) {
             static fn(array $match): string => str_replace('&quot;', '"', $match[0]),
             $content,
         );
+        $decoded = preg_replace_callback(
+            '/<!--@subject.*?@-->/',
+            static fn(array $match): string => html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            (string) $decoded,
+        );
         if ($decoded !== $content) {
             file_put_contents($path, $decoded);
             $changed++;
@@ -41,4 +49,4 @@ foreach (glob('[a-z][a-z]_[A-Z][A-Z]', GLOB_ONLYDIR) ?: [] as $locale) {
     }
 }
 
-echo "Decoded the quotes inside the directives of {$changed} templates.\n";
+echo "Decoded the directives and the subjects of {$changed} templates.\n";
