@@ -12,6 +12,13 @@ files:
     scheme: 'source_phrase,translation'
   - source: /en_US/template/email/*.html
     translation: /%locale_with_underscore%/template/email/%original_file_name%
+  - source: /en_US/template/email/builder/*.html
+    # These two files have only directives and no text to translate. Maho falls
+    # back to the en_US files.
+    ignore:
+      - /en_US/template/email/builder/header.html
+      - /en_US/template/email/builder/footer.html
+    translation: /%locale_with_underscore%/template/email/builder/%original_file_name%
   - source: /en_US/template/email/html/*.html
     # header.html has no text to translate, and the Crowdin HTML parser breaks the
     # {{if}} directives inside its <img> tag. Maho falls back to the en_US file.
