@@ -7,10 +7,6 @@ on:
         description: 'Space-separated locales to publish (e.g. "de_DE fr_FR"), or "all"'
         required: false
         default: 'all'
-      ignore_template_changes:
-        description: 'Publish even if the email templates are not the ones of the last Maho release'
-        type: boolean
-        default: false
 
 # The upload and the publish never run at the same time, so the translations that the
 # publish downloads belong to the en_US files that it checked.
@@ -62,12 +58,21 @@ jobs:
           echo "Last Maho release: ${tag}, minimum version of the packs: ${tag%.*}"
 
       # en_US comes from the main branch of Maho. A template of the next version can
-      # break the emails of the released one. A new CSV string is harmless.
-      - name: Check that the email templates are the released ones
-        if: ${{ !inputs.ignore_template_changes }}
+      # break the emails of the released one, so the packs get a tag only when the
+      # templates are the released ones. Without a tag, only the stores that require
+      # dev-main get the pack. A new CSV string is harmless.
+      - name: Compare the email templates with the released ones
+        id: templates
         env:
           TAG: ${{ steps.maho.outputs.TAG }}
-        run: .build/check-released-templates.sh "$TAG"
+        run: |
+          status=0
+          .build/check-released-templates.sh "$TAG" || status=$?
+          case $status in
+            0) echo "RELEASED=true" >> "$GITHUB_OUTPUT" ;;
+            1) echo "RELEASED=false" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
 
       # Pull the latest translations from Crowdin (uses the runner's preinstalled
       # Node/npm). en_US sources are pushed up daily by the separate "Upload
@@ -109,6 +114,7 @@ jobs:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
           DATE: ${{ steps.date.outputs.DATE }}
           MAHO_VERSION: ${{ steps.maho.outputs.VERSION }}
+          RELEASED: ${{ steps.templates.outputs.RELEASED }}
           INPUT_LOCALES: ${{ github.event.inputs.locales }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -182,22 +188,27 @@ jobs:
               cp .github/FUNDING.yml "${target}/.github/FUNDING.yml"
             fi
 
-            # Commit, tag and push only if something changed.
+            # Commit and push only if something changed. Tag also a commit that an
+            # earlier run published without a tag, before the Maho release.
             cd "${target}"
             if [ -n "$(git status --porcelain)" ]; then
               git add -A
               git commit -m "Publish ${locale} language pack - ${DATE}"
               git push origin HEAD
-
-              if git rev-parse "${DATE}" >/dev/null 2>&1; then
-                echo "Tag ${DATE} already exists for ${locale}, skipping tag."
-              else
-                git tag -a "${DATE}" -m "Version ${DATE}"
-                git push origin "${DATE}"
-                echo "Tagged ${locale} with ${DATE}"
-              fi
             else
               echo "No changes for ${locale}"
+            fi
+
+            if [ "$RELEASED" != "true" ]; then
+              echo "No tag for ${locale}: the email templates are not the released ones."
+            elif [ -n "$(git tag --points-at HEAD)" ]; then
+              echo "The last commit of ${locale} already has a tag."
+            elif git rev-parse "${DATE}" >/dev/null 2>&1; then
+              echo "::warning::Tag ${DATE} already exists for ${locale}, skipping tag."
+            else
+              git tag -a "${DATE}" -m "Version ${DATE}"
+              git push origin "${DATE}"
+              echo "Tagged ${locale} with ${DATE}"
             fi
             cd ..
 
