@@ -1,4 +1,4 @@
-<!--@subject {{var store.getFrontendName()}}: New Order # {{var order.increment_id}} @-->
+<!--@subject {{var store.getFrontendName()}}: Novo pedido # {{var order.increment_id}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -13,86 +13,31 @@
 "var order.getShippingAddress().format('html')":"Shipping Address",
 "var order.getShippingDescription()":"Shipping Description",
 "layout handle=\"sales_email_order_items\" order=$order":"Order Items Grid",
-"var order.getEmailCustomerNote()":"Email Order Note"}
+"htmlescape var=$order.getEmailCustomerNote()":"Email Order Note"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="email-heading">
-                        <h1>Obrigado pelo seu pedido da {{var store.getFrontendName()}}.</h1>
-                        <p>Uma vez que sua encomenda seja enviada, enviaremos um e-mail com um link para acompanhar seu pedido. Resumo do seu pedido está abaixo. Muito obrigado mais uma vez pela sua intervenção.</p>
-                    </td>
-                    <td class="store-info">
-                        <h4>Pedir perguntas?</h4>
-                        <p>
-                            {{depend store_phone}}
-                            <b>Call Us:</b>
-                            <a href="tel:{{var phone}}">{{var store_phone}}</a><br>
-                            {{/depend}}
-                            {{depend store_hours}}
-                            <span class="no-link">{{var store_hours}}</span><br>
-                            {{/depend}}
-                            {{depend store_email}}
-                            <b>Email:</b> <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{/depend}}
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-    <tr>
-        <td class="order-details">
-            <h3>Seu pedido <span class="no-link">#{{var order.increment_id}}</span></h3>
-            <p>Efetuado em {{var order.getCreatedAtFormated('long')}}</p>
-        </td>
-    </tr>
-    <tr class="order-information">
-        <td>
-            {{if order.getEmailCustomerNote()}}
-            <table cellspacing="0" cellpadding="0" class="message-container">
-                <tr>
-                    <td>{{var order.getEmailCustomerNote()}}</td>
-                </tr>
-            </table>
-            {{/if}}
-            {{layout handle="sales_email_order_items" order=$order}}
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="address-details">
-                        <h6>Enviar factura para:</h6>
-                        <p><span class="no-link">{{var order.getBillingAddress().format('html')}}</span></p>
-                    </td>
-                    {{depend order.getIsNotVirtual()}}
-                    <td class="address-details">
-                        <h6>Entregar para:</h6>
-                        <p><span class="no-link">{{var order.getShippingAddress().format('html')}}</span></p>
-                    </td>
-                    {{/depend}}
-                </tr>
-                <tr>
-                    {{depend order.getIsNotVirtual()}}
-                    <td class="method-info">
-                        <h6>Método de envio:</h6>
-                        <p>{{var order.shipping_description}}</p>
-                    </td>
-                    {{/depend}}
-                    <td class="method-info">
-                        <h6>Método de pagamento:</h6>
-                        {{var payment_html}}
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Obrigado pelo seu pedido do {{var store.getFrontendName()}}</h1>
+<p>Recebemos seu pedido <strong>#{{var order.increment_id}}</strong> de {{var order.getCreatedAtFormated('long')}}. Quando seu pacote é enviado, enviamos um e-mail com um link para rastreá-lo.</p>
+<p>{{if order.getEmailCustomerNote()}}</p>
+<blockquote><p>{{htmlescape var=$order.getEmailCustomerNote()}}</p></blockquote>
+<p>{{/if}}</p>
+<h3>Pedido #{{var order.increment_id}}</h3>
+<p>{{layout handle="sales_email_order_items" order=$order}}</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h4>Enviar conta para:</h4>
+        <p>{{var order.getBillingAddress().format('html')}}</p>
+        <h4>Forma de pagamento</h4>
+        {{var payment_html}}
+    </div>
+    <div data-type="maho-column">
+        <p>{{depend order.getIsNotVirtual()}}</p>
+        <h4>Enviar para</h4>
+        <p>{{var order.getShippingAddress().format('html')}}</p>
+        <h4>Forma de entrega</h4>
+        <p>{{var order.shipping_description}}</p>
+        <p>{{/depend}}</p>
+    </div>
+</div>
+<p>Se você tem uma pergunta sobre seu pedido, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

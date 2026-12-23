@@ -1,0 +1,8 @@
+<!--@subject Criador de E-mails - Rodapé de Boletim @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Você recebeu este e-mail porque você se inscreveu na newsletter de {{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Cancelar inscrição</a></p>

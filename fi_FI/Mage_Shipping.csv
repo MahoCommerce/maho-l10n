@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Virheellinen maa ""%s"" rivillä #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Virheellinen alue/osavaltio ""%s"" rivillä #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Virheellinen toimitushinta ""%s"" rivillä #%s."
-"Invalid Table Rate code for type %s: %s","Virheellinen taulukon hintakoodi tyypille %s: %s"
-"Invalid Table Rate code type: %s","Virheellinen taulukkokoodin tyyppi: %s"
 "Invalid Table Rates File Format","Virheellinen Taulun Hintatiedoston Muoto"
 "Invalid Table Rates format in the Row #%s","Virheellinen taulukon kantamuoto rivillä #%s"
 "Local Time","Paikallinen Aika"

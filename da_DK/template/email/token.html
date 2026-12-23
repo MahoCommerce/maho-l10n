@@ -1,19 +1,10 @@
-<!--@subject Welcome, {{var name}} @-->
+<!--@subject Velkommen, {{var name}} @-->
 <!--@vars
 {"htmlescape var=$userName":"User name",
 "var $applicationName":"Application name",
 "var $status":"Token new status"}
 @-->
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
+<!--@type builder @-->
 
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>Hello, {{htmlescape var=$userName}}</h1>
-            <p>Din tilladelse til <b>{{htmlescape var=$applicationName}}</b> er blevet ændret til <b>{{htmlescape var=$status}}</b> af Admin team.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Hello {{htmlescape var=$userName}}</h1>
+<p>Administrationsteamet ændrede din tilladelse til <strong>{{htmlescape var=$applicationName}}</strong> til <strong>{{htmlescape var=$status}}</strong>.</p>

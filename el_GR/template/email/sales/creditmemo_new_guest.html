@@ -1,4 +1,4 @@
-<!--@subject {{var store.getFrontendName()}}: Credit Memo # {{var creditmemo.increment_id}} for Order # {{var order.increment_id}} @-->
+<!--@subject {{var store.getFrontendName()}}: Πιστωτικό υπόμνημα # {{var creditmemo.increment_id}} για Παραγγελία # {{var order.increment_id}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -14,84 +14,29 @@
 "layout handle=\"sales_email_order_creditmemo_items\" creditmemo=$creditmemo order=$order":"Credit Memo Items Grid",
 "var comment":"Credit Memo Comment"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="email-heading">
-                        <h1>Σας ευχαριστούμε για την παραγγελία σας από το {{var store.getFrontendName()}}.</h1>
-                        <p>Μπορείτε να ελέγξετε την κατάσταση της παραγγελίας σας από την <a href="{{store url="customer/account/"}}">σύνδεση στο λογαριασμό σας</a>.</p>
-                    </td>
-                    <td class="store-info">
-                        <h4>Ερωτήσεις Παραγγελίας?</h4>
-                        <p>
-                            {{depend store_phone}}
-                            <b>Call Us:</b>
-                            <a href="tel:{{var phone}}">{{var store_phone}}</a><br>
-                            {{/depend}}
-                            {{depend store_hours}}
-                            <span class="no-link">{{var store_hours}}</span><br>
-                            {{/depend}}
-                            {{depend store_email}}
-                            <b>Email:</b> <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{/depend}}
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-    <tr>
-        <td class="order-details">
-            <h3>Your Credit Memo <span class="no-link">#{{var creditmemo.increment_id}}</span></h3>
-            <p>Παραγγελία <span class="no-link">#{{var order.increment_id}}</span></p>
-        </td>
-    </tr>
-    <tr class="order-information">
-        <td>
-            {{if comment}}
-            <table cellspacing="0" cellpadding="0" class="message-container">
-                <tr>
-                    <td>{{var comment}}</td>
-                </tr>
-            </table>
-            {{/if}}
-            {{layout handle="sales_email_order_creditmemo_items" creditmemo=$creditmemo order=$order}}
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="address-details">
-                        <h6>Λογαριασμός σε:</h6>
-                        <p><span class="no-link">{{var order.billing_address.format('html')}}</span></p>
-                    </td>
-                    {{depend order.getIsNotVirtual()}}
-                    <td class="address-details">
-                        <h6>Αποστολή σε:</h6>
-                        <p><span class="no-link">{{var order.shipping_address.format('html')}}</span></p>
-                    </td>
-                    {{/depend}}
-                </tr>
-                <tr>
-                    {{depend order.getIsNotVirtual()}}
-                    <td class="method-info">
-                        <h6>Μέθοδος αποστολής:</h6>
-                        <p>{{var order.shipping_description}}</p>
-                    </td>
-                    {{/depend}}
-                    <td class="method-info">
-                        <h6>Μέθοδος πληρωμής:</h6>
-                        {{var payment_html}}
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Το πιστωτικό σας υπόμνημα από το {{var store.getFrontendName()}}</h1>
+<p>Δημιουργήσαμε πιστωτικό υπόμνημα <strong>#{{var creditmemo.increment_id}}</strong> για την παραγγελία σας <strong>#{{var order.increment_id}}</strong>.</p>
+<p>{{if comment}}</p>
+<blockquote><p>{{var comment}}</p></blockquote>
+<p>{{/if}}</p>
+<h3>Credit Memo #{{var creditmemo.increment_id}}</h3>
+<p>{{layout handle="sales_email_order_creditmemo_items" creditmemo=$creditmemo order=$order}}</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h4>Λογαριασμός σε</h4>
+        <p>{{var order.billing_address.format('html')}}</p>
+        <h4>Μέθοδος πληρωμής</h4>
+        {{var payment_html}}
+    </div>
+    <div data-type="maho-column">
+        <p>{{depend order.getIsNotVirtual()}}</p>
+        <h4>Αποστολή σε</h4>
+        <p>{{var order.shipping_address.format('html')}}</p>
+        <h4>Μέθοδος αποστολής</h4>
+        <p>{{var order.shipping_description}}</p>
+        <p>{{/depend}}</p>
+    </div>
+</div>
+<p>Αν έχετε μια ερώτηση σχετικά με την παραγγελία σας, γράψτε μας στο <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ή καλέστε μας στο <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

@@ -1,0 +1,20 @@
+<!--@subject La tua richiesta di cancellazione è confermata @-->
+<!--@vars
+{"htmlescape var=$email":"Email",
+"var scheduled_date":"Erasure Date",
+"var needs_approval":"The Staff Must Approve",
+"var account_url":"Privacy Center URL",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>La tua richiesta di cancellazione è confermata</h1>
+<p>Il {{var scheduled_date}}, elimineremo i dati personali di {{htmlescape var=$email}}.</p>
+<p>{{depend needs_approval}}</p>
+<p>Il nostro staff verifica prima ogni richiesta di cancellazione. Se non possiamo eliminare i dati, ti contattiamo.</p>
+<p>{{/depend}}</p>
+<p>Conserviamo i tuoi ordini e le fatture, perché la legge lo richiede.</p>
+<p>{{depend account_url}}</p>
+<p>Hai cambiato idea? <a href="{{var account_url}}">Annulla la richiesta</a> prima di quella data.</p>
+<p>{{/depend}}</p>

@@ -1,4 +1,4 @@
-<!--@subject Welcome, {{var customer.name}}! @-->
+<!--@subject Tervetuloa, {{var customer.name}}! @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,34 +6,16 @@
 "htmlescape var=$customer.name":"Customer Name",
 "store url=\"customer/account/\"":"Customer Account Url"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>{{htmlescape var=$customer.name}},</h1>
-            <p>Kirjautuaksesi sisään sivustollemme klikkaamalla <a href="{{store url="customer/account/"}}">Kirjaudu</a> tai <a href="{{store url="customer/account/"}}">Oma tili</a> jokaisen sivun yläosassa, ja sitten kirjoita sähköpostiosoitteesi ja salasanasi.</p>
-            <p>Kun kirjaudut sisään tilillesi, voit tehdä seuraavat asiat:</p>
-            <ul>
-                <li>Jatka kassalla nopeammin, kun teet ostoksen</li>
-                <li>Tarkista tilausten tila</li>
-                <li>Näytä aiemmat tilaukset</li>
-                <li>Tee muutoksia tilitietoihisi</li>
-                <li>Vaihda salasanasi</li>
-                <li>Säilytä vaihtoehtoiset osoitteet (toimitukset useille perheenjäsenille ja ystäville!)</li>
-            </ul>
-            <p>
-                If you have any questions, please feel free to contact us at
-                <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                {{depend store_phone}} or by phone at <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.
-            </p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Tervetuloa, {{htmlescape var=$customer.name}}</h1>
+<p>Kirjautuaksesi sisään klikkaa Kirjaudu sisään tai Oma tili yläreunassa jokaisen kaupan sivut. Syötä sitten sähköpostiosoitteesi ja salasanasi.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Siirry omaan tiliini</a></p>
+<h3>Tilisi sisällä voit</h3>
+<ul>
+    <li><p>Tsekkaa nopeammin</p></li>
+    <li><p>Tarkista tilauksesi tila ja näe aiemmat tilauksesi</p></li>
+    <li><p>Vaihda tilitietosi ja salasanasi</p></li>
+    <li><p>Säilytä useampi kuin yksi osoite, lähetettäväksi perheeseen ja ystäviin</p></li>
+</ul>
+<p>If you have a question, write to us at <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} or call us at <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

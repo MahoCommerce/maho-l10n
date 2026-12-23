@@ -1,0 +1,8 @@
+<!--@subject Kreator wiadomości e-mail - Stopka newslettera @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Otrzymujesz ten e-mail, ponieważ subskrybowałeś biuletyn {{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Anuluj subskrypcję</a></p>

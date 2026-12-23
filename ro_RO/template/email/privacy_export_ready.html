@@ -1,0 +1,15 @@
+<!--@subject Datele tale personale sunt gata @-->
+<!--@vars
+{"htmlescape var=$email":"Email",
+"var link_url":"Download Link",
+"var link_hours":"Link Lifetime in Hours",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Datele tale personale sunt gata</h1>
+<p>Am pregătit o copie a datelor personale pe care le păstrăm despre {{htmlescape var=$email}}.</p>
+<p>Fişierul ZIP conţine două fişiere: data.html, pentru a citi şi data.json, pentru a fi folosit în alt serviciu.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Descarcă datele mele</a></p>
+<p>Link-ul funcționează pentru {{var link_hours}} ore. Apoi ștergem fișierul. Nu trimite acest link altor persoane.</p>

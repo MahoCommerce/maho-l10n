@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Sunteți dezabonat din buletinul informativ {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Ai fost dezabonat de la newsletter.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Sunteți dezabonat</h1>
+<p>Nu mai primiți buletinul de știri al lui {{var store.getFrontendName()}}. Ne pare rău să vă vedem plecând.</p>
+<p>Te-ai răzgândit? Aboneaza-te in orice moment cu forma de buletin informativ a magazinului nostru.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Vizitați Magazinul</a></p>

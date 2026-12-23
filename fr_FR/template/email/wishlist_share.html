@@ -1,36 +1,13 @@
-<!--@subject Take a look at {{var customer.name}}'s wishlist @-->
+<!--@subject Jetez un œil à la liste de souhaits de {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
-"var logo_url":"Email Logo Image Url",
-"var logo_alt":"Email Logo Image Alt",
 "var message":"Wishlist Message",
-"var items":"Wishlist Items"}
+"var items":"Wishlist Items",
+"var viewOnSiteLink":"Wishlist Url"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="action-content">
-                        <h1>Hé, jetez un coup d'oeil à ma liste de favoris de {{var store.getFrontendName()}}.</h1>
-                        <table cellspacing="0" cellpadding="0" class="message-container">
-                            <tr>
-                                <td>{{var message}}</td>
-                            </tr>
-                        </table>
-                        {{var items}}
-                        <p><strong><a href="{{var viewOnSiteLink}}">Voir tous les éléments de la liste d'envies</a></strong></p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Jetez un coup d'œil à ma liste de favoris de {{var store.getFrontendName()}}</h1>
+<blockquote><p>{{var message}}</p></blockquote>
+{{var items}}
+<p style="text-align: center"><a class="btn btn-primary" href="{{var viewOnSiteLink}}">Voir tous les éléments de la liste d'envies</a></p>

@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Ongeldig land ""%s"" in de rij #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Ongeldige provincie ""%s"" in de rij #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Ongeldige verzendprijs ""%s"" in de rij #%s."
-"Invalid Table Rate code for type %s: %s","Ongeldige tabel tarief code voor type %s: %s"
-"Invalid Table Rate code type: %s","Ongeldige tabel tarief code type: %s"
 "Invalid Table Rates File Format","Ongeldig bestandsformaat tabellen"
 "Invalid Table Rates format in the Row #%s","Ongeldige prijsindeling in rij #%s"
 "Local Time","Lokale Tijd"

@@ -1,0 +1,13 @@
+<!--@subject Vos données personnelles ont été supprimées @-->
+<!--@vars
+{"htmlescape var=$email":"Email",
+"var processed_date":"Erasure Date",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Vos données personnelles ont été supprimées</h1>
+<p>Sur {{var processed_date}}, nous avons supprimé les données personnelles de {{htmlescape var=$email}}.</p>
+<p>Nous conservons vos commandes, vos factures et les conditions que vous avez acceptées, pour la période que la loi exige.</p>
+<p>Numéro de référence: #{{var request_id}}</p>

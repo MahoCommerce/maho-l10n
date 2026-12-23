@@ -1,0 +1,19 @@
+<!--@subject Potwierdź swój nowy e-mail pod adresem {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Potwierdź nowy adres e-mail</h1>
+<p>Witaj {{htmlescape var=$customer.name}}, otrzymaliśmy prośbę o zmianę adresu e-mail Twojego konta pod adresem {{var store.getFrontendName()}} na {{htmlescape var=$new_email}}.</p>
+<p>Aby potwierdzić nowy e-mail, kliknij przycisk. Link działa jednocześnie, przez {{var link_hours}} godziny.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Potwierdź nowy e-mail</a></p>
+<p>Dopóki nie otworzysz linku, Twoje konto zachowuje e-mail {{htmlescape var=$customer.email}}.</p>
+<p>Jeśli nie prosiliście o tę zmianę, nie rób nic. Nie zmieniamy wiadomości e-mail bez potwierdzenia.</p>

@@ -1,52 +1,27 @@
-<!--@subject Account confirmation for {{var customer.name}} @-->
+<!--@subject Accountbevestiging voor {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
 "var logo_alt":"Email Logo Image Alt",
 "store url=\"customer/account/\"":"Customer Account Url",
 "htmlescape var=$customer.name":"Customer Name",
-"var customer.email":"Customer Email",
+"htmlescape var=$customer.email":"Customer Email",
 "store url=\"customer/account/confirm/\" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url":"Confirmation Url"
 }
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="action-content">
-                        <h1>{{htmlescape var=$customer.name}},</h1>
-                        <p>Je e-mailadres {{var customer.email}} moet bevestigd worden voordat je in onze winkel kunt inloggen.</p>
-                        <p class="highlighted-text">
-                            Use the following values when prompted to log in:<br>
-                            <strong>Email:</strong> {{var customer.email}}<br>
-                            <strong>Password</strong>: (the password you set when creating your account)
-                        </p>
-                        <p>Klik hier om je e-mailadres te bevestigen en direct in te loggen (de link is maar één keer geldig):</p>
-                        <table cellspacing="0" cellpadding="0" class="action-button" >
-                            <tr>
-                                <td>
-                                    <a href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}"><span>Account bevestigen</span></a>
-                                </td>
-                            </tr>
-                        </table>
-                        <p>
-                            Als je vragen hebt, Neem gerust contact met ons op via
-                            <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{depend store_phone}} of via telefoon bij <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Bevestig je e-mailadres</h1>
+<p>Hallo {{htmlescape var=$customer.name}}, je moet eerst je e-mailadres {{htmlescape var=$customer.email}} bevestigen om in te loggen op onze winkel.</p>
+<p>Om in te loggen, gebruik deze waarden:</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <p><strong>E-mail</strong><br>{{htmlescape var=$customer.email}}</p>
+    </div>
+    <div data-type="maho-column">
+        <p><strong>Wachtwoord</strong><br>Het wachtwoord dat je hebt ingesteld bij het aanmaken van je account</p>
+    </div>
+</div>
+<p>Klik op de knop om uw e-mail te bevestigen en direct in te loggen. De link werkt maar één keer.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}">Account bevestigen</a></p>
+<p>Als u een vraag heeft, schrijf ons dan op <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} of bel ons op <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

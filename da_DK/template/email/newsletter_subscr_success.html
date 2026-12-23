@@ -1,14 +1,25 @@
-<!--@subject Newsletter subscription success @-->
+<!--@subject Velkommen til nyhedsbrevet på {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var subscriber.getUnsubscriptionLink()":"Subscriber Unsubscribe Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Du er blevet tilmeldt nyhedsbrevet.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Du er tilmeldt</h1>
+<p>Tak fordi du tilmeldte dig nyhedsbrevet fra {{var store.getFrontendName()}}. Fra nu af kommer vores nyheder til din indbakke.</p>
+<div data-type="maho-columns" data-preset="3-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Nye Ankomster</h3>
+        <p style="text-align: center">Vær den første til at se vores nye produkter.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Tilbud</h3>
+        <p style="text-align: center">Hør først om vores salg.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Nyheder</h3>
+        <p style="text-align: center">Få de seneste nyheder fra vores butik.</p>
+    </div>
+</div>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Besøg butikken</a></p>
+<p style="text-align: center">Har du skiftet sind? <a href="{{var subscriber.getUnsubscriptionLink()}}">Afmeld</a> når som helst.</p>

@@ -1,0 +1,8 @@
+<!--@subject Sähköpostirakentaja - Uutiskirje Alatunniste @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Saat tämän sähköpostiviestin, koska tilasit {{var store.getFrontendName()}} -yhtiön uutiskirjeen. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Peruuta</a></p>

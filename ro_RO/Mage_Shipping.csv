@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Ţară nevalidă ""%s"" în rândul #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Regiune/județ ""%s"" în rândul #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Preț de livrare nevalid ""%s"" în rândul #%s."
-"Invalid Table Rate code for type %s: %s","Cod nevalid al ratei tabelelor pentru tipul %s: %s"
-"Invalid Table Rate code type: %s","Tip de cod pentru tariful tabelelor invalid: %s"
 "Invalid Table Rates File Format","Format invalid de fisier tabele rate"
 "Invalid Table Rates format in the Row #%s","Format nevalid al ratelor tabelelor în rândul #%s"
 "Local Time","Ora locală"

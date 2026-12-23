@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Μη έγκυρη χώρα ""%s"" στη γραμμή #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Μη έγκυρη περιοχή/κράτος ""%s"" στη γραμμή #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Μη Έγκυρη τιμή αποστολής ""%s"" στη γραμμή #%s."
-"Invalid Table Rate code for type %s: %s","Μη έγκυρος κωδικός ποσοστού πίνακα για τον τύπο %s: %s"
-"Invalid Table Rate code type: %s","Μη έγκυρος τύπος κωδικού ποσοστού πίνακα: %s"
 "Invalid Table Rates File Format","Μη Έγκυρη Μορφή Αρχείου Τιμών Πίνακα"
 "Invalid Table Rates format in the Row #%s","Μη έγκυρη μορφή τιμών πίνακα στη γραμμή #%s"
 "Local Time","Τοπική Ώρα"

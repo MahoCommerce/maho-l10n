@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Διαγράφεστε από το ενημερωτικό δελτίο του {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Έχετε διαγραφεί από το newsletter.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Έχετε διαγραφεί</h1>
+<p>Δεν μπορείτε πλέον να πάρετε το ενημερωτικό δελτίο του {{var store.getFrontendName()}}. Λυπούμαστε που σας βλέπουμε να πηγαίνετε.</p>
+<p>Μήπως αλλάζεις το μυαλό σου? Εγγραφείτε ξανά ανά πάσα στιγμή με τη φόρμα ενημερωτικού δελτίου του καταστήματός μας.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Επισκεφθείτε το Κατάστημα</a></p>

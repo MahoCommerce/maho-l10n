@@ -1,0 +1,16 @@
+<!--@subject Confirmez votre demande de confidentialité @-->
+<!--@vars
+{"var request_type":"Request Type",
+"htmlescape var=$email":"Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Confirmez votre demande de confidentialité</h1>
+<p>Nous avons reçu une demande de données personnelles de {{htmlescape var=$email}}: <strong>{{var request_type}}</strong>.</p>
+<p>Pour confirmer la demande, cliquez sur le bouton. Le lien fonctionne pour {{var link_hours}} heures.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Confirmer ma demande</a></p>
+<p>Si vous n'avez pas envoyé cette demande, ne faites rien. Nous ne traitons pas une demande que personne ne confirme.</p>

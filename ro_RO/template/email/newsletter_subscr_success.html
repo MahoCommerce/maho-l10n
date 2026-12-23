@@ -1,14 +1,25 @@
-<!--@subject Newsletter subscription success @-->
+<!--@subject Bine ați venit în buletinul informativ al lui {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var subscriber.getUnsubscriptionLink()":"Subscriber Unsubscribe Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Ai fost abonat cu succes la buletinul informativ.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Sunteți abonat</h1>
+<p>Vă mulțumim pentru abonarea la buletinul informativ {{var store.getFrontendName()}}. De acum înainte, știrile noastre vin la căsuța ta poștală.</p>
+<div data-type="maho-columns" data-preset="3-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Noi sosiri</h3>
+        <p style="text-align: center">Fiți primul care ne vede noile produse.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Oferte</h3>
+        <p style="text-align: center">Ascultaţi prima dată despre vânzările noastre.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Știri</h3>
+        <p style="text-align: center">Primește cele mai recente știri din magazinul nostru.</p>
+    </div>
+</div>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Vizitați Magazinul</a></p>
+<p style="text-align: center">Te-ai răzgândit? <a href="{{var subscriber.getUnsubscriptionLink()}}">Dezabonare</a> în orice moment.</p>

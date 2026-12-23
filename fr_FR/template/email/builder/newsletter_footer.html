@@ -1,0 +1,8 @@
+<!--@subject Outil de création de courriels - Pied de page de la newsletter @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Vous recevez cet e-mail parce que vous vous êtes abonné à la newsletter de {{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Unsubscribe</a></p>

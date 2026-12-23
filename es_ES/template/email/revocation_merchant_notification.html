@@ -1,48 +1,35 @@
-<!--@subject New revocation request #{{var request_id}} (order reference {{var order_reference}}) @-->
+<!--@subject Nueva solicitud de revocación #{{var request_id}} (referencia de pedido {{var order_reference}}) @-->
 <!--@vars
-{"var customer_name":"Customer Name",
-"var customer_email":"Customer Email",
-"var order_reference":"Order Reference as Typed",
+{"htmlescape var=$customer_name":"Customer Name",
+"htmlescape var=$customer_email":"Customer Email",
+"htmlescape var=$order_reference":"Order Reference as Typed",
 "var order_increment_id":"Matched Order Increment ID",
 "var request_id":"Request Reference Number",
 "var received_store":"Received At (Store Timezone)",
 "var received_utc":"Received At (UTC)",
-"var reason":"Reason (optional)",
+"htmlescape var=$reason":"Reason (optional)",
 "var verified_label":"Verified Flag",
 "var suppressed":"Customer Email Suppressed Flag",
 "var store.getFrontendName()":"Store Name"}
 @-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0" width="100%">
-    <tr>
-        <td class="action-content">
-            <h1>Nueva solicitud de revocación recibida</h1>
-            <p>Un consumidor ha ejercitado el botón de revocación en {{var store.getFrontendName()}}.</p>
-
-            <p><strong>Número de referencia:</strong> #{{var request_id}}<br>
-            <strong>Recibido en:</strong> {{var received_store}}<br>
-            {{var received_utc}}</p>
-
-            <p><strong>Nombre:</strong> {{var customer_name}}<br>
-            <strong>Correo electrónico:</strong> {{var customer_email}}<br>
-            <strong>referencia de la orden (como escribió):</strong> {{var order_reference}}<br>
-            {{depend order_increment_id}}<strong>Orden coincidente:</strong> #{{var order_increment_id}}<br>{{/depend}}
-            <strong>Verificado (sesión autenticada):</strong> {{var verified_label}}</p>
-
-            {{depend reason}}
-            <p><strong>Reason given (voluntary):</strong><br>{{var reason}}</p>
-            {{/depend}}
-
-            {{depend suppressed}}
-            <p><strong>Nota:</strong> el correo electrónico de recibo del cliente fue reprimido por el límite de tasa por destinatario y no ha sido entregado. Revise la solicitud en el panel de administración y vuelva a enviarla después de la prueba.</p>
-            {{/depend}}
-
-            <p>Puede revisar y procesar esta solicitud en el panel de administración bajo <strong>Ventas &gt; Solicitudes de Revocación</strong>.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Nueva solicitud de revocación</h1>
+<p>Un consumidor ha usado el botón de revocación en {{var store.getFrontendName()}}.</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h4>Solicitud</h4>
+        <p><strong>Número de referencia:</strong> #{{var request_id}}<br><strong>Recibido en:</strong> {{var received_store}}<br>{{var received_utc}}</p>
+    </div>
+    <div data-type="maho-column">
+        <h4>Consumidor</h4>
+        <p><strong>Nombre:</strong> {{htmlescape var=$customer_name}}<br><strong>Correo electrónico:</strong> {{htmlescape var=$customer_email}}<br><strong>Referencia de la orden (como escribir):</strong> {{htmlescape var=$order_reference}}<br>{{depend order_increment_id}}<strong>Orden coincidente:</strong> #{{var order_increment_id}}<br>{{/depend}}<strong>Verified (sesión autenticada):</strong> {{var verified_label}}</p>
+    </div>
+</div>
+<p>{{depend reason}}</p>
+<p><strong>Razón dada (voluntario):</strong><br>{{htmlescape var=$reason}}</p>
+<p>{{/depend}}</p>
+<p>{{depend suppressed}}</p>
+<p><strong>Nota:</strong> el límite de tasa por destinatario detuvo el correo electrónico de recibo al cliente, por lo que el cliente no lo obtuvo. Revise la solicitud en el panel de administración, y envíe el correo electrónico de nuevo después de la prueba.</p>
+<p>{{/depend}}</p>
+<p>Para revisar y procesar esta solicitud, vaya a <strong>Ventas &gt; Solicitudes de Revocación</strong> en el panel de administración.</p>

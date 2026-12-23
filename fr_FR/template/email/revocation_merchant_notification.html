@@ -1,48 +1,35 @@
-<!--@subject New revocation request #{{var request_id}} (order reference {{var order_reference}}) @-->
+<!--@subject Nouvelle demande de révocation #{{var request_id}} (référence de commande {{var order_reference}}) @-->
 <!--@vars
-{"var customer_name":"Customer Name",
-"var customer_email":"Customer Email",
-"var order_reference":"Order Reference as Typed",
+{"htmlescape var=$customer_name":"Customer Name",
+"htmlescape var=$customer_email":"Customer Email",
+"htmlescape var=$order_reference":"Order Reference as Typed",
 "var order_increment_id":"Matched Order Increment ID",
 "var request_id":"Request Reference Number",
 "var received_store":"Received At (Store Timezone)",
 "var received_utc":"Received At (UTC)",
-"var reason":"Reason (optional)",
+"htmlescape var=$reason":"Reason (optional)",
 "var verified_label":"Verified Flag",
 "var suppressed":"Customer Email Suppressed Flag",
 "var store.getFrontendName()":"Store Name"}
 @-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0" width="100%">
-    <tr>
-        <td class="action-content">
-            <h1>Nouvelle demande de révocation reçue</h1>
-            <p>Un consommateur a exercé le bouton de révocation sur {{var store.getFrontendName()}}.</p>
-
-            <p><strong>Numéro de référence :</strong> #{{var request_id}}<br>
-            <strong>Reçu à:</strong> {{var received_store}}<br>
-            {{var received_utc}}</p>
-
-            <p><strong>Nom :</strong> {{var customer_name}}<br>
-            <strong>Email :</strong> {{var customer_email}}<br>
-            <strong>Ordre référence (comme type) :</strong> {{var order_reference}}<br>
-            {{depend order_increment_id}}<strong></strong> #{{var order_increment_id}}<br><br> {{/depend}}
-            <strong><strong> Vérifié (session authentifiée) :</strong> {{var verified_label}}</p>
-
-            {{depend reason}}
-            <p><strong>Raison donnée (volontairement) :</strong><br>{{var reason}}</p>
-            {{/depend}}
-
-            {{depend suppressed}}
-            <p><strong>Remarque :</strong> l'e-mail de réception du client a été supprimé par la limite de taux par destinataire et n'a pas été livré. Examinez la requête dans le panneau d'administration et renvoyez-la après triage.</p>
-            {{/depend}}
-
-            <p>Vous pouvez consulter et traiter cette demande dans le panneau d'administration sous <strong>Ventes &gt; Requêtes de révocation</strong>.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Nouvelle demande de révocation</h1>
+<p>Un consommateur a utilisé le bouton de révocation sur {{var store.getFrontendName()}}.</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h4>Demander</h4>
+        <p><strong>Numéro de référence :</strong> #{{var request_id}}<br><strong>Reçu à:</strong> {{var received_store}}<br>{{var received_utc}}</p>
+    </div>
+    <div data-type="maho-column">
+        <h4>Consommateur</h4>
+        <p><strong>Nom :</strong> {{htmlescape var=$customer_name}}<br><strong>Email:</strong> {{htmlescape var=$customer_email}}<br><strong>Référence d'ordre (comme type) :</strong> {{htmlescape var=$order_reference}}<br>{{depend order_increment_id}}<strong>Ordre correspondant :</strong> #{{var order_increment_id}}<br>{{/depend}}<strong>Vérifié (session authentifiée) :</strong> {{var verified_label}}</p>
+    </div>
+</div>
+<p>{{depend reason}}</p>
+<p><strong>Raison donnée (volontaire):</strong><br>{{htmlescape var=$reason}}</p>
+<p>{{/depend}}</p>
+<p>{{depend suppressed}}</p>
+<p><strong>Remarque :</strong> la limite de taux par destinataire a arrêté l'e-mail de reçu au client, donc le client ne l'a pas reçu. Revoir la demande dans le panneau d'administration et renvoyer l'e-mail après le triage.</p>
+<p>{{/depend}}</p>
+<p>Pour consulter et traiter cette demande, allez dans <strong>Ventes &gt; Demandes de révocation</strong> dans le panneau d'administration.</p>

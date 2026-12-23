@@ -1,14 +1,25 @@
-<!--@subject Newsletter subscription success @-->
+<!--@subject Καλώς ήρθατε στο ενημερωτικό δελτίο του {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var subscriber.getUnsubscriptionLink()":"Subscriber Unsubscribe Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Έχετε εγγραφεί επιτυχώς στο ενημερωτικό δελτίο.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Έχετε εγγραφεί</h1>
+<p>Σας ευχαριστούμε για την εγγραφή σας στο ενημερωτικό δελτίο του {{var store.getFrontendName()}}. Από τώρα και στο εξής, τα νέα μας έρχονται στα εισερχόμενά σας.</p>
+<div data-type="maho-columns" data-preset="3-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Νέες Αφίξεις</h3>
+        <p style="text-align: center">Γίνε ο πρώτος που θα δει τα νέα προϊόντα μας.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Προσφορές</h3>
+        <p style="text-align: center">Ακούστε πρώτα για τις πωλήσεις μας.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Νέα</h3>
+        <p style="text-align: center">Δείτε τα τελευταία νέα από το κατάστημά μας.</p>
+    </div>
+</div>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Επισκεφθείτε το Κατάστημα</a></p>
+<p style="text-align: center">Μήπως αλλάζεις το μυαλό σου? <a href="{{var subscriber.getUnsubscriptionLink()}}">Unsubscribe</a> at any time.</p>

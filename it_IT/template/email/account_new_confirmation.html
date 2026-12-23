@@ -1,52 +1,27 @@
-<!--@subject Account confirmation for {{var customer.name}} @-->
+<!--@subject Conferma account per {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
 "var logo_alt":"Email Logo Image Alt",
 "store url=\"customer/account/\"":"Customer Account Url",
 "htmlescape var=$customer.name":"Customer Name",
-"var customer.email":"Customer Email",
+"htmlescape var=$customer.email":"Customer Email",
 "store url=\"customer/account/confirm/\" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url":"Confirmation Url"
 }
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="action-content">
-                        <h1>{{htmlescape var=$customer.name}},</h1>
-                        <p>La tua email {{var customer.email}} deve essere confermata prima di usarla per accedere al nostro negozio.</p>
-                        <p class="highlighted-text">
-                            Utilizzare i seguenti valori quando richiesto di effettuare il login:<br>
-                            <strong>Email:</strong> {{var customer.email}}<br>
-                            <strong>Password</strong>: (la password impostata durante la creazione del tuo account)
-                        </p>
-                        <p>Clicca qui per confermare la tua email e accedere istantaneamente (il link è valido solo una volta):</p>
-                        <table cellspacing="0" cellpadding="0" class="action-button" >
-                            <tr>
-                                <td>
-                                    <a href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}"><span>Conferma Account</span></a>
-                                </td>
-                            </tr>
-                        </table>
-                        <p>
-                            Se avete domande, non esitate a contattarci su
-                            <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{depend store_phone}} o telefonicamente su <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Conferma la tua email</h1>
+<p>Ciao {{htmlescape var=$customer.name}}, devi confermare la tua email {{htmlescape var=$customer.email}} prima di usarla per accedere al nostro negozio.</p>
+<p>Per accedere, usa questi dati:</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <p><strong>Email</strong><br>{{htmlescape var=$customer.email}}</p>
+    </div>
+    <div data-type="maho-column">
+        <p><strong>Password</strong><br>La password che hai impostato quando hai creato il tuo account</p>
+    </div>
+</div>
+<p>Clicca il pulsante per confermare la tua email e accedere subito. Il link funziona una sola volta.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}">Conferma account</a></p>
+<p>Per qualsiasi domanda, scrivici a <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} o chiamaci al <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

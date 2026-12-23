@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Olet lopettanut tilauksen {{var store.getFrontendName()}} uutiskirjeen @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Sinut on poistettu tilauksestasi uutiskirjeestä.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Olet peruuttanut tilauksen</h1>
+<p>Et saa enää {{var store.getFrontendName()}} -lehden uutiskirjeitä. Olemme pahoillamme nähdessämme sinun lähtevän.</p>
+<p>Vaihdoitko sinä mielesi? Tilaa uudelleen milloin tahansa myymälämme uutiskirjeen muodossa.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Vieraile kaupassa</a></p>

@@ -1,0 +1,19 @@
+<!--@subject Confirmă noul tău e-mail la {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Confirmați noul dvs. e-mail</h1>
+<p>Hello {{htmlescape var=$customer.name}}, am primit o solicitare de schimbare a e-mailului contului dumneavoastră la {{var store.getFrontendName()}} în {{htmlescape var=$new_email}}.</p>
+<p>Pentru a confirma noul e-mail, faceţi clic pe buton. Link-ul funcționează o singură dată, pentru {{var link_hours}} ore.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Confirmare e-mail nou</a></p>
+<p>Până când deschideți link-ul, contul dvs. păstrează e-mailul {{htmlescape var=$customer.email}}.</p>
+<p>Dacă nu aţi solicitat această schimbare, nu faceţi nimic. Nu schimbăm e-mailul fără confirmare.</p>

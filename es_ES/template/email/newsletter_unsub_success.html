@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Te has dado de baja del boletín de {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Ha sido cancelado su suscripción al boletín de noticias.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Ya no estás suscrito</h1>
+<p>Ya no recibes el boletín de {{var store.getFrontendName()}}. Sentimos verte ir.</p>
+<p>¿Has cambiado de opinión? Suscríbete de nuevo en cualquier momento con el formulario del boletín de noticias de nuestra tienda.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Visita la tienda</a></p>

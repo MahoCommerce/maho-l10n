@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Wypisałeś się z newslettera {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Zostałeś wypisany z newslettera.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Zostałeś wypisany</h1>
+<p>Nie otrzymujesz już newslettera {{var store.getFrontendName()}}. Przykro nam, że jesteś.</p>
+<p>Czy zmieniłeś zdanie? Subskrybuj ponownie w dowolnym momencie w formie newslettera w naszym sklepie.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Odwiedź sklep</a></p>

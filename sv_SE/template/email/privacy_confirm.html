@@ -1,0 +1,16 @@
+<!--@subject Bekräfta din sekretessförfrågan @-->
+<!--@vars
+{"var request_type":"Request Type",
+"htmlescape var=$email":"Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Bekräfta din sekretessförfrågan</h1>
+<p>Vi fick en förfrågan om personuppgifter för {{htmlescape var=$email}}: <strong>{{var request_type}}</strong>.</p>
+<p>För att bekräfta begäran, klicka på knappen. Länken fungerar för {{var link_hours}} timmar.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Bekräfta min begäran</a></p>
+<p>Om du inte skickade denna begäran, gör ingenting. Vi behandlar inte en begäran som ingen bekräftar.</p>

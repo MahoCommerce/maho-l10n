@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Sie sind vom Newsletter von {{var store.getFrontendName()}} abgemeldet @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Sie wurden vom Newsletter abgemeldet.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Sie sind abgemeldet</h1>
+<p>Sie erhalten nicht mehr den Newsletter von {{var store.getFrontendName()}}. Es tut uns leid, Sie gehen zu sehen.</p>
+<p>Haben Sie Ihre Meinung geändert? Abonnieren Sie jederzeit wieder mit dem Newsletter-Formular unseres Shops.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}} speichern">Besuchen Sie den Store</a></p>

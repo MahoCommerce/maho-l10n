@@ -1,0 +1,19 @@
+<!--@subject Bestätigen Sie Ihre neue E-Mail unter {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Bestätigen Sie Ihre neue E-Mail</h1>
+<p>Hallo {{htmlescape var=$customer.name}}, wir haben eine Anfrage erhalten, die E-Mail Ihres Kontos unter {{var store.getFrontendName()}} in {{htmlescape var=$new_email}}zu ändern.</p>
+<p>Um die neue E-Mail zu bestätigen, klicken Sie auf den Button. Der Link funktioniert einmal, für {{var link_hours}} Stunden.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Neue E-Mail bestätigen</a></p>
+<p>Bis Sie den Link öffnen, behält Ihr Konto die E-Mail {{htmlescape var=$customer.email}}.</p>
+<p>Wenn Sie nicht um diese Änderung gebeten haben, tun Sie nichts. Wir ändern die E-Mail nicht ohne die Bestätigung.</p>

@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Du er afmeldt fra nyhedsbrevet på {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Du er blevet afmeldt fra nyhedsbrevet.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Du er afmeldt</h1>
+<p>Du får ikke længere nyhedsbrevet på {{var store.getFrontendName()}}. Vi er kede af at se dig gå.</p>
+<p>Har du skiftet sind? Tilmeld dig igen til enhver tid med vores butiks nyhedsbrev.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Besøg butikken</a></p>

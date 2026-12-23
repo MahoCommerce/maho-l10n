@@ -68,6 +68,8 @@
 "Stale jobs whose worker died (OOM, timeout, SIGKILL) are flipped from ""running"" to ""error"" after this many minutes. Keep this above the runtime of your slowest job, as any job still running past this threshold is marked as an error. Set to 0 to disable.","I lavori fermi il cui lavoratore è morto (OOM, timeout, SIGKILL) sono capovolti da ""running"" a ""errore"" dopo molti minuti. Tieni questo sopra il tempo di esecuzione del tuo lavoro più lento, come qualsiasi lavoro ancora in esecuzione oltre questa soglia è segnato come un errore. Imposta a 0 per disabilitare."
 "Success","Successo"
 "Success History Lifetime","Durata Cronologia Riuscita"
+"The cron job %s is already running.","Il cron job %s è già in esecuzione."
+"The cron job left a transaction open","Il cron job ha lasciato aperta una transazione"
 "Timed out","Tempo scaduto"
 "Too late for the schedule.","Troppo tardi per il calendario."
 "Total of %d cron job(s) were disabled.","Totale di %d cron job(s) erano disabilitati."

@@ -1,48 +1,35 @@
 <!--@subject New revocation request #{{var request_id}} (order reference {{var order_reference}}) @-->
 <!--@vars
-{"var customer_name":"Customer Name",
-"var customer_email":"Customer Email",
-"var order_reference":"Order Reference as Typed",
+{"htmlescape var=$customer_name":"Customer Name",
+"htmlescape var=$customer_email":"Customer Email",
+"htmlescape var=$order_reference":"Order Reference as Typed",
 "var order_increment_id":"Matched Order Increment ID",
 "var request_id":"Request Reference Number",
 "var received_store":"Received At (Store Timezone)",
 "var received_utc":"Received At (UTC)",
-"var reason":"Reason (optional)",
+"htmlescape var=$reason":"Reason (optional)",
 "var verified_label":"Verified Flag",
 "var suppressed":"Customer Email Suppressed Flag",
 "var store.getFrontendName()":"Store Name"}
 @-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0" width="100%">
-    <tr>
-        <td class="action-content">
-            <h1>Cerere de revocare primită</h1>
-            <p>Un consumator a exercitat butonul de revocare pe {{var store.getFrontendName()}}.</p>
-
-            <p><strong>Număr de referință:</strong> #{{var request_id}}<br>
-            <strong>Primit la:</strong> {{var received_store}}<br>
-            {{var received_utc}}</p>
-
-            <p><strong>Nume:</strong> {{var customer_name}}<br>
-            <strong>E-mail:</strong> {{var customer_email}}<br>
-            <strong>Referință comandă (după cum a fost scrisă):</strong> {{var order_reference}}<br>
-            {{depend order_increment_id}}<strong>Ordin corespunzătoare:</strong> #{{var order_increment_id}}<br>{{/depend}}
-            <strong>Verificat (sesiunea autentificată):</strong> {{var verified_label}}</p>
-
-            {{depend reason}}
-            <p><strong>Motivul dat (voluntar):</strong><br>{{var reason}}</p>
-            {{/depend}}
-
-            {{depend suppressed}}
-            <p><strong>Notă:</strong> e-mailul de confirmare a clientului a fost suprimat de limita de rată per destinatar și nu a fost livrat. Revizuiește cererea în panoul de administrare și trimite-o din nou după triaj.</p>
-            {{/depend}}
-
-            <p>Puteți revizui și procesa această solicitare în panoul de administrare sub <strong>Vânzări &gt; Solicitări de Anulare</strong>.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Cerere de revocare nouă</h1>
+<p>Un consumator a folosit butonul de revocare din {{var store.getFrontendName()}}.</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h4>Solicitare</h4>
+        <p><strong>Număr de referință:</strong> #{{var request_id}}<br><strong>Primit la:</strong> {{var received_store}}<br>{{var received_utc}}</p>
+    </div>
+    <div data-type="maho-column">
+        <h4>Consumator</h4>
+        <p><strong>Nume:</strong> {{htmlescape var=$customer_name}}<br><strong>Email:</strong> {{htmlescape var=$customer_email}}<br><strong>Referința comenzii (așa cum a fost scrisă):</strong> {{htmlescape var=$order_reference}}<br>{{depend order_increment_id}}<strong>Ordin corespunzătoare:</strong> #{{var order_increment_id}}<br>{{/depend}}<strong>Verificat (sesiunea autentificată):</strong> {{var verified_label}}</p>
+    </div>
+</div>
+<p>{{depend reason}}</p>
+<p><strong>Motivul dat (voluntar):</strong><br>{{htmlescape var=$reason}}</p>
+<p>{{/depend}}</p>
+<p>{{depend suppressed}}</p>
+<p><strong>Notă:</strong> limita pentru rata per destinatar a oprit e-mailul de chitanță către client, astfel încât clientul nu a primit-o. Revizuiește cererea în panoul de administrare și trimite e-mail din nou după încercare.</p>
+<p>{{/depend}}</p>
+<p>Pentru a revizui și procesa această solicitare, accesați <strong>Vânzări &gt; Cereri de Anulare</strong> în panoul de administrare.</p>

@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Ogiltigt land ""%s"" i rad #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Ogiltig region/stat ""%s"" i rad #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Ogiltigt fraktpris ""%s"" i rad #%s."
-"Invalid Table Rate code for type %s: %s","Ogiltig tabellkod för typ %s: %s"
-"Invalid Table Rate code type: %s","Ogiltig tabell Rate kodtyp: %s"
 "Invalid Table Rates File Format","Ogiltigt tabellformat för tabellpriser"
 "Invalid Table Rates format in the Row #%s","Ogiltigt tabellformat i raden #%s"
 "Local Time","Lokal tid"

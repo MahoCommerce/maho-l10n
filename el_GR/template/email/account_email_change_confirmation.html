@@ -1,0 +1,19 @@
+<!--@subject Επιβεβαιώστε το νέο σας email στο {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Επιβεβαιώστε το νέο email σας</h1>
+<p>Γεια σας {{htmlescape var=$customer.name}}, λάβαμε μια αίτηση για να αλλάξετε το email του λογαριασμού σας στο {{var store.getFrontendName()}} σε {{htmlescape var=$new_email}}.</p>
+<p>Για να επιβεβαιώσετε το νέο email, κάντε κλικ στο κουμπί. The link works once, for {{var link_hours}} hours.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Επιβεβαίωση Νέου Email</a></p>
+<p>Μέχρι να ανοίξετε το σύνδεσμο, ο λογαριασμός σας διατηρεί το email {{htmlescape var=$customer.email}}.</p>
+<p>Αν δεν ζητήσατε αυτήν την αλλαγή, μην κάνετε τίποτα. Δεν αλλάζουμε το email χωρίς επιβεβαίωση.</p>

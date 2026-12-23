@@ -1,52 +1,27 @@
-<!--@subject Account confirmation for {{var customer.name}} @-->
+<!--@subject Tilin vahvistus {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
 "var logo_alt":"Email Logo Image Alt",
 "store url=\"customer/account/\"":"Customer Account Url",
 "htmlescape var=$customer.name":"Customer Name",
-"var customer.email":"Customer Email",
+"htmlescape var=$customer.email":"Customer Email",
 "store url=\"customer/account/confirm/\" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url":"Confirmation Url"
 }
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="action-content">
-                        <h1>{{htmlescape var=$customer.name}},</h1>
-                        <p>Sähköpostiosoitteesi {{var customer.email}} on vahvistettava ennen kuin käytät sitä kirjautuaksesi kauppaamme.</p>
-                        <p class="highlighted-text">
-                            Käytä seuraavia arvoja, kun pyydetään kirjautumaan:<br>
-                            <strong>Sähköposti:</strong> {{var customer.email}}<br>
-                            <strong>Salasana</strong>: (salasana, jonka asetat tiliäsi luotaessa)
-                        </p>
-                        <p>Klikkaa tästä vahvistaaksesi sähköpostisi ja kirjaudu heti sisään (linkki on voimassa vain kerran):</p>
-                        <table cellspacing="0" cellpadding="0" class="action-button" >
-                            <tr>
-                                <td>
-                                    <a href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}"><span>Vahvista Tili</span></a>
-                                </td>
-                            </tr>
-                        </table>
-                        <p>
-                            If you have any questions, please feel free to contact us at
-                            <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{depend store_phone}} or by phone at <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Vahvista sähköpostiosoitteesi</h1>
+<p>Hei {{htmlescape var=$customer.name}}, sinun on vahvistettava sähköpostiosoitteesi {{htmlescape var=$customer.email}} ennen kuin käytät sitä kirjautuaksesi kauppaamme.</p>
+<p>Käyttääksesi sisäänkirjautumista, käytä seuraavia arvoja:</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <p><strong>Email</strong><br>{{htmlescape var=$customer.email}}</p>
+    </div>
+    <div data-type="maho-column">
+        <p><strong>Password</strong><br>Salasana, jonka asetit kun loit tilisi</p>
+    </div>
+</div>
+<p>Klikkaa painiketta vahvistaaksesi sähköpostiosoitteesi ja kirjaudu sisään välittömästi. Linkki toimii vain kerran.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}">Vahvista Tili</a></p>
+<p>If you have a question, write to us at <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} or call us at <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

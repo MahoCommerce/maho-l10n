@@ -1,0 +1,8 @@
+<!--@subject E-mail Bouwer - Nieuwsbrief Voettekst @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">U ontvangt deze e-mail omdat u zich heeft geabonneerd op de nieuwsbrief van {{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Afmelding</a></p>

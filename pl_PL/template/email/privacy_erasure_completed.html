@@ -1,0 +1,13 @@
+<!--@subject Twoje dane osobowe zostały usunięte @-->
+<!--@vars
+{"htmlescape var=$email":"Email",
+"var processed_date":"Erasure Date",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Twoje dane osobowe zostały usunięte</h1>
+<p>On {{var processed_date}}, we deleted the personal data of {{htmlescape var=$email}}.</p>
+<p>Przechowujemy Twoje zamówienia, faktury i warunki, które zaakceptowałeś, w okresie, którego wymaga prawo.</p>
+<p>Numer referencyjny: #{{var request_id}}</p>

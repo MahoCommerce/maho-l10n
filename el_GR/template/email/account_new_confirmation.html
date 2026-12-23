@@ -5,48 +5,23 @@
 "var logo_alt":"Email Logo Image Alt",
 "store url=\"customer/account/\"":"Customer Account Url",
 "htmlescape var=$customer.name":"Customer Name",
-"var customer.email":"Customer Email",
+"htmlescape var=$customer.email":"Customer Email",
 "store url=\"customer/account/confirm/\" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url":"Confirmation Url"
 }
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="action-content">
-                        <h1>{{htmlescape var=$customer.name}},</h1>
-                        <p>Το email σας {{var customer.email}} πρέπει να επιβεβαιωθεί πριν το χρησιμοποιήσετε για να συνδεθείτε στο κατάστημά μας.</p>
-                        <p class="highlighted-text">
-                            Χρησιμοποιήστε τις ακόλουθες τιμές όταν σας ζητηθεί να συνδεθείτε:<br>
-                            <strong>Email:</strong> {{var customer.email}}<br>
-                            <strong>Password</strong>: (τον κωδικό πρόσβασης που θέσατε κατά τη δημιουργία του λογαριασμού σας)
-                        </p>
-                        <p>Κάντε κλικ εδώ για να επιβεβαιώσετε το email σας και συνδεθείτε αμέσως (ο σύνδεσμος είναι έγκυρος μόνο μία φορά):</p>
-                        <table cellspacing="0" cellpadding="0" class="action-button" >
-                            <tr>
-                                <td>
-                                    <a href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}"><span>Επιβεβαίωση Λογαριασμού</span></a>
-                                </td>
-                            </tr>
-                        </table>
-                        <p>
-                            Αν έχετε οποιεσδήποτε ερωτήσεις, μη διστάσετε να επικοινωνήσετε μαζί μας στο
-                            <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{depend store_phone}} ή τηλεφωνικώς στο <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Επιβεβαιώστε το email σας</h1>
+<p>Γεια σας {{htmlescape var=$customer.name}}, πρέπει να επιβεβαιώσετε το email σας {{htmlescape var=$customer.email}} πριν το χρησιμοποιήσετε για να συνδεθείτε στο κατάστημά μας.</p>
+<p>Για να συνδεθείτε, χρησιμοποιήστε αυτές τις τιμές:</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <p><strong>Email</strong><br>{{htmlescape var=$customer.email}}</p>
+    </div>
+    <div data-type="maho-column">
+        <p><strong>Password</strong><br>Ο κωδικός πρόσβασης που ορίσατε όταν δημιουργήσατε το λογαριασμό σας</p>
+    </div>
+</div>
+<p>Κάντε κλικ στο κουμπί για να επιβεβαιώσετε το email σας και συνδεθείτε αμέσως. Ο σύνδεσμος λειτουργεί μόνο μία φορά.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}">Επιβεβαίωση Λογαριασμού</a></p>
+<p>Αν έχετε κάποια ερώτηση, γράψτε μας στο <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ή καλέστε μας στο <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

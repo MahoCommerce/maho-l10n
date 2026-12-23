@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Paese non valido ""%s"" nella riga #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Regione/Fortezza ""%s"" non valida nella riga #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Prezzo di spedizione non valido ""%s"" nella riga #%s."
-"Invalid Table Rate code for type %s: %s","Codice della tariffa tabella non valido per il tipo %s: %s"
-"Invalid Table Rate code type: %s","Tipo di codice della tariffa tabella non valido: %s"
 "Invalid Table Rates File Format","Formato File Tariffe Tabella Non Valida"
 "Invalid Table Rates format in the Row #%s","Formato delle tariffe della tabella non valido nella riga #%s"
 "Local Time","Ora Locale"

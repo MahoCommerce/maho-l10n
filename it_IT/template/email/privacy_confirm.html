@@ -1,0 +1,16 @@
+<!--@subject Conferma la tua richiesta di privacy @-->
+<!--@vars
+{"var request_type":"Request Type",
+"htmlescape var=$email":"Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Conferma la tua richiesta sulla privacy</h1>
+<p>Abbiamo ricevuto una richiesta relativa ai dati personali di {{htmlescape var=$email}}: <strong>{{var request_type}}</strong>.</p>
+<p>Per confermare la richiesta, clicca il pulsante. Il link funziona per {{var link_hours}} ore.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Conferma la mia richiesta</a></p>
+<p>Se non hai inviato questa richiesta, non fare nulla. Non elaboriamo una richiesta che nessuno conferma.</p>

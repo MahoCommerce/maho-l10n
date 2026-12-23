@@ -1,4 +1,4 @@
-<!--@subject Newsletter subscription confirmation @-->
+<!--@subject Confirmez votre abonnement à la newsletter de {{var store.getFrontendName()}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,26 +6,18 @@
 "htmlescape var=$customer.name":"Customer Name",
 "var subscriber.getConfirmationLink()":"Subscriber Confirmation Url"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>Merci de votre inscription.</h1>
-            <p>Pour commencer à recevoir la newsletter, vous devez d'abord confirmer votre abonnement :</p>
-            <table cellspacing="0" cellpadding="0" class="action-button" >
-                <tr>
-                    <td>
-                        <a href="{{var subscriber.getConfirmationLink()}}"><span>Confirmer l'abonnement</span></a>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Confirmez votre abonnement</h1>
+<p>Merci de vous être abonné à la newsletter de {{var store.getFrontendName()}}. Pour commencer à le recevoir, confirmez votre adresse e-mail.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var subscriber.getConfirmationLink()}}">Confirmer l'abonnement</a></p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3>Pourquoi confirmer ?</h3>
+        <p>La confirmation s'assure que vous seul pouvez vous abonner à cette adresse e-mail.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3>Ne vous êtes pas abonné ?</h3>
+        <p>Ignorer cet e-mail. Sans la confirmation, vous ne recevez pas notre newsletter.</p>
+    </div>
+</div>

@@ -68,6 +68,8 @@
 "Stale jobs whose worker died (OOM, timeout, SIGKILL) are flipped from ""running"" to ""error"" after this many minutes. Keep this above the runtime of your slowest job, as any job still running past this threshold is marked as an error. Set to 0 to disable.","Stale θέσεις εργασίας των οποίων ο εργάτης πέθανε (OOM, χρονικό όριο, SIGKILL) ρίχνονται από το ""τρέξιμο"" σε ""λάθος"" μετά από αυτό πολλά λεπτά. Κρατήστε αυτό πάνω από το χρόνο εκτέλεσης της αργής εργασίας σας, καθώς κάθε εργασία εξακολουθεί να τρέχει πέρα από αυτό το όριο επισημαίνεται ως σφάλμα. Ορισμός σε 0 για απενεργοποίηση."
 "Success","Επιτυχία"
 "Success History Lifetime","Διάρκεια Ζωής Ιστορικού Επιτυχίας"
+"The cron job %s is already running.","Η εργασία cron %s εκτελείται ήδη."
+"The cron job left a transaction open","Η cron job άφησε μια συναλλαγή ανοιχτή"
 "Timed out","Λήξη χρονικού ορίου"
 "Too late for the schedule.","Πολύ αργά για το πρόγραμμα."
 "Total of %d cron job(s) were disabled.","Σύνολο %d cron δουλειά(ες) ήταν απενεργοποιημένα."

@@ -1,0 +1,20 @@
+<!--@subject Uw gum aanvraag is bevestigd @-->
+<!--@vars
+{"htmlescape var=$email":"Email",
+"var scheduled_date":"Erasure Date",
+"var needs_approval":"The Staff Must Approve",
+"var account_url":"Privacy Center URL",
+"var request_id":"Request Number",
+"var store.getFrontendName()":"Store Name"}
+@-->
+<!--@type builder @-->
+
+<h1>Uw gum aanvraag is bevestigd</h1>
+<p>In {{var scheduled_date}}verwijderen we de persoonlijke gegevens van {{htmlescape var=$email}}.</p>
+<p>{{depend needs_approval}}</p>
+<p>Ons personeel controleert eerst elk gum verzoek. Als we de gegevens niet kunnen verwijderen, nemen we contact met u op.</p>
+<p>{{/depend}}</p>
+<p>We houden uw orders en facturen bij omdat de wet dat vereist.</p>
+<p>{{depend account_url}}</p>
+<p>Heb je van gedachten veranderd? <a href="{{var account_url}}">Annuleer de aanvraag</a> voor die datum.</p>
+<p>{{/depend}}</p>

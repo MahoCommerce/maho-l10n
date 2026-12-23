@@ -1,44 +1,30 @@
-<!--@subject Welcome, {{var customer.name}}! @-->
+<!--@subject Bun venit, {{var customer.name}}! @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
 "htmlescape var=$customer.name":"Customer Name",
 "store url=\"customer/account/\"":"Customer Account Url",
-"var customer.email":"Customer Email"}
+"htmlescape var=$customer.email":"Customer Email"}
 @-->
 
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>Bun venit la {{var store.getFrontendName()}}.</h1>
-            <p>Pentru a te loga atunci când vizitezi site-ul nostru, apasă <a href="{{store url="customer/account/"}}">Login</a> sau <a href="{{store url="customer/account/"}}">Contul meu</a> în partea de sus a fiecărei pagini, și apoi introduceți adresa de e-mail și parola.</p>
-            <p class="highlighted-text">
-                Use the following values when prompted to log in:<br>
-                <strong>Email</strong>: {{var customer.email}}<br>
-                <strong>Password</strong>: (the password you set when creating your account)
-            </p>
-            <p>Când te autentifici în contul tău, vei putea face următoarele:</p>
-            <ul>
-                <li>Efectuează o comandă mai rapid atunci când faci o achiziție</li>
-                <li>Verificați starea comenzilor</li>
-                <li>Vezi comenzile anterioare</li>
-                <li>Faceți modificări la informațiile contului dvs.</li>
-                <li>Schimbă-ți parola</li>
-                <li>Salvați adrese alternative (pentru transportul către mai mulți membri ai familiei și prieteni!)</li>
-            </ul>
-            <p>
-                Dacă aveţi întrebări, vă rugăm să ne contactați la
-                <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                {{depend store_phone}} sau prin telefon la <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.
-            </p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Bun venit în {{var store.getFrontendName()}}</h1>
+<p>Vă mulțumim pentru crearea unui cont. Pentru a te autentifica, folosește aceste valori:</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <p><strong>E-mail</strong><br>{{htmlescape var=$customer.email}}</p>
+    </div>
+    <div data-type="maho-column">
+        <p><strong>Parola</strong><br>Parola pe care aţi setat-o atunci când aţi creat contul</p>
+    </div>
+</div>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Du-te la contul meu</a></p>
+<h3>În contul tău poți</h3>
+<ul>
+    <li><p>Verifică mai repede</p></li>
+    <li><p>Verifică starea comenzilor tale și vezi comenzile anterioare</p></li>
+    <li><p>Schimbă informațiile despre cont și parola ta</p></li>
+    <li><p>Păstrați mai multe adrese, pentru a livra la familie și prieteni</p></li>
+</ul>
+<p>Dacă aveţi o întrebare, scrieţi-ne la <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} sau sunaţi-ne la <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

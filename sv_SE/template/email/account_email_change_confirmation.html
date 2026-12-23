@@ -1,0 +1,19 @@
+<!--@subject Bekräfta din nya e-post på {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Bekräfta din nya e-postadress</h1>
+<p>Hej {{htmlescape var=$customer.name}}, vi fick en förfrågan om att ändra e-postmeddelandet för ditt konto på {{var store.getFrontendName()}} till {{htmlescape var=$new_email}}.</p>
+<p>För att bekräfta det nya e-postmeddelandet, klicka på knappen. Länken fungerar en gång under {{var link_hours}} timmar.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Bekräfta ny e-postadress</a></p>
+<p>Tills du öppnar länken, behåller ditt konto e-postmeddelandet {{htmlescape var=$customer.email}}.</p>
+<p>Om du inte bad om denna förändring, gör ingenting. Vi ändrar inte e-postmeddelandet utan bekräftelse.</p>

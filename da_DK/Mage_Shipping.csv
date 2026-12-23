@@ -33,8 +33,6 @@
 "Invalid Country ""%s"" in the Row #%s.","Ugyldigt land ""%s"" i rækken #%s."
 "Invalid Region/State ""%s"" in the Row #%s.","Ugyldig Region/stat ""%s"" i rækken #%s."
 "Invalid Shipping Price ""%s"" in the Row #%s.","Ugyldig leveringspris ""%s"" i rækken #%s."
-"Invalid Table Rate code for type %s: %s","Ugyldig tabel sats kode for type %s: %s"
-"Invalid Table Rate code type: %s","Ugyldig tabel sats kode type: %s"
 "Invalid Table Rates File Format","Ugyldig Tabel Satser Filformat"
 "Invalid Table Rates format in the Row #%s","Ugyldig tabelrate format i rækken #%s"
 "Local Time","Lokal Tid"

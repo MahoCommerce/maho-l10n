@@ -1,25 +1,11 @@
 <!--@subject New Admin Account {{var user.name}} Created. @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
-"var logo_url":"Email Logo Image Url",
-"var logo_alt":"Email Logo Image Alt",
-"htmlescape var=$user.name":"New Admin Name"}
+"htmlescape var=$user.name":"New Admin Name",
+"htmlescape var=$user.email":"New Admin Email"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>Ειδοποίηση νέου λογαριασμού διαχειριστή</h1>
-            <p>Ένας νέος λογαριασμός διαχειριστή δημιουργήθηκε για <b>{{htmlescape var=$user.name}}</b> χρησιμοποιώντας email: {{htmlescape var=$user.email}}.</p>
-            <p>If you have not requested this action, please review the list of administrator accounts in <a href="{{store url=""}}">your store</a>.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Νέος λογαριασμός διαχειριστή</h1>
+<p>Κάποιος έκανε ένα νέο λογαριασμό διαχειριστή για <strong>{{htmlescape var=$user.name}}</strong>, με τη διεύθυνση email {{htmlescape var=$user.email}}.</p>
+<p>Αν δεν ζητήσατε αυτό το λογαριασμό, ελέγξτε τη λίστα των διαχειριστών χρηστών του <a href="{{store url=""}}">καταστήματός σας</a>.</p>

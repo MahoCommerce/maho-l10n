@@ -1,4 +1,4 @@
-<!--@subject Login Link for {{var customer.name}} @-->
+<!--@subject Kirjautumislinkki {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,29 +6,10 @@
 "htmlescape var=$customer.name":"Customer Name",
 "store url=\"customer/account/magiclinklogin/\" _query_token=$customer.rp_token":"Magic Link Login URL"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>{{htmlescape var=$customer.name}},</h1>
-            <p>Olet äskettäin pyytänyt kirjautumislinkin tilillesi.</p>
-            <p>Klikkaa alla olevaa painiketta kirjautuaksesi tilillesi:</p>
-            <table cellspacing="0" cellpadding="0" class="action-button" >
-                <tr>
-                    <td>
-                        <a href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}"><span>Kirjaudu tilillesi</span></a>
-                    </td>
-                </tr>
-            </table>
-            <p>Jos et ole pyytänyt tätä kirjautumislinkkiä, voit turvallisesti ohittaa tämän viestin.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Kirjaudu sisään tilillesi</h1>
+<p>Hei {{htmlescape var=$customer.name}}, olet pyytänyt kirjautumislinkin tilillesi.</p>
+<p>Klikkaa painiketta kirjautuaksesi sisään.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}">Kirjaudu sisään tilillesi</a></p>
+<p>Jos et pyytänyt tätä kirjautumislinkkiä, jätä tämä viesti huomiotta.</p>

@@ -1,14 +1,25 @@
-<!--@subject Newsletter subscription success @-->
+<!--@subject Benvenuto nella newsletter di {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var subscriber.getUnsubscriptionLink()":"Subscriber Unsubscribe Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Sei stato iscritto con successo alla newsletter.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Iscrizione completata</h1>
+<p>Grazie per esserti iscritto alla newsletter di {{var store.getFrontendName()}}. Da ora in poi, le nostre novità arriveranno nella tua casella di posta.</p>
+<div data-type="maho-columns" data-preset="3-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Nuovi arrivi</h3>
+        <p style="text-align: center">Sii il primo a vedere i nostri nuovi prodotti.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Offerte</h3>
+        <p style="text-align: center">Scopri per primo le nostre promozioni.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3 style="text-align: center">Novità</h3>
+        <p style="text-align: center">Ricevi le ultime novità del nostro negozio.</p>
+    </div>
+</div>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Visita il negozio</a></p>
+<p style="text-align: center">Hai cambiato idea? <a href="{{var subscriber.getUnsubscriptionLink()}}">Annulla iscrizione</a> in qualsiasi momento.</p>

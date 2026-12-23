@@ -68,6 +68,8 @@
 "Stale jobs whose worker died (OOM, timeout, SIGKILL) are flipped from ""running"" to ""error"" after this many minutes. Keep this above the runtime of your slowest job, as any job still running past this threshold is marked as an error. Set to 0 to disable.","Stale työpaikkoja, joiden työntekijä kuoli (OOM, aikakatkaisu, SIGKILL) käännetään ""käynnissä"" ""virhe"" jälkeen tämän monta minuuttia. Pidä tämä yläpuolella runtime hitain työtä, kuten kaikki työt vielä käynnissä ohi tämän kynnyksen on merkitty virhe. Aseta arvoon 0 poistaaksesi käytöstä."
 "Success","Onnistui"
 "Success History Lifetime","Onnistumishistorian Elinikä"
+"The cron job %s is already running.","cron työ %s on jo käynnissä."
+"The cron job left a transaction open","The cron job left a transaction open"
 "Timed out","Aikakatkaisu"
 "Too late for the schedule.","Liian myöhään aikataulussa."
 "Total of %d cron job(s) were disabled.","Yhteensä %d cron työpaikkaa ei otettu käyttöön."

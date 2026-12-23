@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject U bent uitgeschreven voor de nieuwsbrief van {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>U bent uitgeschreven van de nieuwsbrief.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>U bent uitgeschreven</h1>
+<p>Je krijgt niet langer de nieuwsbrief van {{var store.getFrontendName()}}. We vinden het jammer je te zien gaan.</p>
+<p>Heb je van gedachten veranderd? Opnieuw abonneren op elk gewenst moment met de nieuwsbriefvorm van onze winkel.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Bezoek de winkel</a></p>

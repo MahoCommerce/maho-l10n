@@ -1,0 +1,8 @@
+<!--@subject E-Mail-Builder - Newsletter Footer @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Sie erhalten diese E-Mail, weil Sie den Newsletter von {{var store.getFrontendName()}} abonniert haben. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Abmelden</a></p>

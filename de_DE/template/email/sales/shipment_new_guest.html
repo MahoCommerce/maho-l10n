@@ -1,4 +1,4 @@
-<!--@subject {{var store.getFrontendName()}}: Shipment # {{var shipment.increment_id}} for Order # {{var order.increment_id}} @-->
+<!--@subject {{var store.getFrontendName()}}: Versand # {{var shipment.increment_id}} für Bestellung # {{var order.increment_id}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -15,85 +15,30 @@
 "block type='core/template' area='frontend' template='email/order/shipment/track.phtml' shipment=$shipment order=$order":"Shipment Track Details",
 "var comment":"Shipment Comment"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td>
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="email-heading">
-                        <h1>Vielen Dank für Ihre Bestellung von {{var store.getFrontendName()}}.</h1>
-                        <p>You can check the status of your order by <a href="{{store url="customer/account/"}}">logging into your account</a>.</p>
-                    </td>
-                    <td class="store-info">
-                        <h4>Fragen bestellen?</h4>
-                        <p>
-                            {{depend store_phone}}
-                            <b>Anrufen:</b>
-                            <a href="tel:{{var phone}}">{{var store_phone}}</a><br>
-                            {{/depend}}
-                            {{depend store_hours}}
-                            <span class="no-link">{{var store_hours}}</span><br><br>
-                            {{/depend}}
-                            {{depend store_email}}
-                            <b>E-Mail:</b> <a href="mailto:{{var store_email}}">{{var store_email}}</a>
-                            {{/depend}}
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-    <tr>
-        <td class="order-details">
-            <h3>Ihre Sendung <span class="no-link">#{{var shipment.increment_id}}</span></h3>
-            <p>Bestellung <span class="no-link">#{{var order.increment_id}}</span></p>
-        </td>
-    </tr>
-    <tr class="order-information">
-        <td>
-            {{if comment}}
-            <table cellspacing="0" cellpadding="0" class="message-container">
-                <tr>
-                    <td>{{var comment}}</td>
-                </tr>
-            </table>
-            {{/if}}
-            {{layout handle="sales_email_order_shipment_items" shipment=$shipment order=$order}}
-            <table cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                    <td class="address-details">
-                        <h6>Rechnung an:</h6>
-                        <p><span class="no-link">{{var order.billing_address.format('html')}}</span></p>
-                    </td>
-                    {{depend order.getIsNotVirtual()}}
-                    <td class="address-details">
-                        <h6>Versand an:</h6>
-                        <p><span class="no-link">{{var order.shipping_address.format('html')}}</span></p>
-                    </td>
-                    {{/depend}}
-                </tr>
-                <tr>
-                    {{depend order.getIsNotVirtual()}}
-                    <td class="method-info">
-                        <h6>Versandart:</h6>
-                        <p>{{var order.shipping_description}}</p>
-                    </td>
-                    {{/depend}}
-                    <td class="method-info">
-                        <h6>Zahlungsart:</h6>
-                        {{var payment_html}}
-                    </td>
-                </tr>
-            </table>
-            {{block type='core/template' area='frontend' template='email/order/shipment/track.phtml' shipment=$shipment order=$order}}
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Ihre Bestellung ist auf dem Weg</h1>
+<p>Wir haben den Versand <strong>#{{var shipment.increment_id}}</strong> für Ihre Bestellung <strong>#{{var order.increment_id}}</strong> gesendet.</p>
+<p>{{if comment}}</p>
+<blockquote><p>{{var comment}}</p></blockquote>
+<p>{{/if}}</p>
+<h3>Versand #{{var shipment.increment_id}}</h3>
+<p>{{layout handle="sales_email_order_shipment_items" shipment=$shipment order=$order}}</p>
+<p>{{block type='core/template' area='frontend' template='email/order/shipment/track.phtml' shipment=$shipment order=$order}}</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h4>Rechnung an</h4>
+        <p>{{var order.billing_address.format('html')}}</p>
+        <h4>Zahlungsart</h4>
+        {{var payment_html}}
+    </div>
+    <div data-type="maho-column">
+        <p>{{depend order.getIsNotVirtual()}}</p>
+        <h4>Versand an</h4>
+        <p>{{var order.shipping_address.format('html')}}</p>
+        <h4>Versandart</h4>
+        <p>{{var order.shipping_description}}</p>
+        <p>{{/depend}}</p>
+    </div>
+</div>
+<p>Wenn Sie eine Frage zu Ihrer Bestellung haben, schreiben Sie uns unter <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} oder rufen Sie uns an unter <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

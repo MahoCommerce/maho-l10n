@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Vous êtes désabonné de la newsletter de {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Vous avez été désabonné de la newsletter.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Vous êtes désabonné</h1>
+<p>Vous ne recevez plus la newsletter de {{var store.getFrontendName()}}. Nous sommes désolés de vous voir partir.</p>
+<p>Avez-vous changé d'avis? Abonnez-vous à nouveau à tout moment avec le formulaire de newsletter de notre boutique.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Visitez la boutique</a></p>

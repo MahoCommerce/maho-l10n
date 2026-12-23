@@ -1,4 +1,4 @@
-<!--@subject Login Link for {{var customer.name}} @-->
+<!--@subject Link logowania dla {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,29 +6,10 @@
 "htmlescape var=$customer.name":"Customer Name",
 "store url=\"customer/account/magiclinklogin/\" _query_token=$customer.rp_token":"Magic Link Login URL"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>{{htmlescape var=$customer.name}},</h1>
-            <p>Niedawno poprosiłeś o link do logowania dla swojego konta.</p>
-            <p>Kliknij poniższy przycisk, aby zalogować się do konta:</p>
-            <table cellspacing="0" cellpadding="0" class="action-button" >
-                <tr>
-                    <td>
-                        <a href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}"><span>Zaloguj się do swojego konta</span></a>
-                    </td>
-                </tr>
-            </table>
-            <p>Jeśli nie poprosiłeś o ten link logowania, możesz bezpiecznie zignorować tę wiadomość.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Zaloguj się do swojego konta</h1>
+<p>Witaj {{htmlescape var=$customer.name}}, poprosiłeś o link logowania do swojego konta.</p>
+<p>Kliknij przycisk, aby się zalogować.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}">Zaloguj się do swojego konta</a></p>
+<p>Jeśli nie poprosiłeś o ten link logowania, zignoruj ten e-mail.</p>

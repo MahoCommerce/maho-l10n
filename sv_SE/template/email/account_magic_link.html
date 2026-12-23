@@ -1,4 +1,4 @@
-<!--@subject Login Link for {{var customer.name}} @-->
+<!--@subject Inloggningslänk för {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,29 +6,10 @@
 "htmlescape var=$customer.name":"Customer Name",
 "store url=\"customer/account/magiclinklogin/\" _query_token=$customer.rp_token":"Magic Link Login URL"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>{{htmlescape var=$customer.name}},</h1>
-            <p>Du har nyligen begärt en inloggningslänk för ditt konto.</p>
-            <p>Klicka på knappen nedan för att logga in på ditt konto:</p>
-            <table cellspacing="0" cellpadding="0" class="action-button" >
-                <tr>
-                    <td>
-                        <a href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}"><span>Logga in på ditt konto</span></a>
-                    </td>
-                </tr>
-            </table>
-            <p>Om du inte har begärt den här inloggningslänken, kan du ignorera detta meddelande på ett säkert sätt.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Logga in på ditt konto</h1>
+<p>Hej {{htmlescape var=$customer.name}}, du begärde en inloggningslänk för ditt konto.</p>
+<p>Klicka på knappen för att logga in.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}">Logga in på ditt konto</a></p>
+<p>Om du inte har begärt denna inloggningslänk, ignorera detta e-postmeddelande.</p>

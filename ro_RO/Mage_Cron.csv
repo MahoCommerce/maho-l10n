@@ -68,6 +68,8 @@
 "Stale jobs whose worker died (OOM, timeout, SIGKILL) are flipped from ""running"" to ""error"" after this many minutes. Keep this above the runtime of your slowest job, as any job still running past this threshold is marked as an error. Set to 0 to disable.","Locurile de muncă stale al căror angajat a decedat (OOM, timeout, SIGKILL) au trecut de la „alergat” la „eroare” după atâtea minute. Păstrați acest lucru deasupra perioadei de execuție a celui mai lent job, deoarece orice loc de muncă care trece încă de acest prag este marcat ca o eroare. Setează la 0 pentru dezactivare."
 "Success","Succes"
 "Success History Lifetime","Istoricul de succes"
+"The cron job %s is already running.","Cron job %s rulează deja."
+"The cron job left a transaction open","Activitatea de cron a lăsat deschisă tranzacţia"
 "Timed out","Expirare"
 "Too late for the schedule.","Prea târziu pentru orar."
 "Total of %d cron job(s) were disabled.","Numărul total de operații de cron %d a fost dezactivat."

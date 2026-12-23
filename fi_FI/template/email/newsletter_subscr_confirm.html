@@ -1,4 +1,4 @@
-<!--@subject Newsletter subscription confirmation @-->
+<!--@subject Vahvista tilauksesi {{var store.getFrontendName()}} -yrityksen uutiskirjeeseen @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,26 +6,18 @@
 "htmlescape var=$customer.name":"Customer Name",
 "var subscriber.getConfirmationLink()":"Subscriber Confirmation Url"}
 @-->
-<!--@styles
-@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>Kiitos tilauksesta.</h1>
-            <p>Jotta saat uutiskirjeen, sinun on ensin vahvistettava tilauksesi:</p>
-            <table cellspacing="0" cellpadding="0" class="action-button" >
-                <tr>
-                    <td>
-                        <a href="{{var subscriber.getConfirmationLink()}}"><span>Vahvista Tilaus</span></a>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Vahvista tilauksesi</h1>
+<p>Kiitos, että tilasit uutiskirjeen {{var store.getFrontendName()}}. Jos haluat aloittaa sen vastaanottamisen, vahvista sähköpostiosoitteesi.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var subscriber.getConfirmationLink()}}">Vahvista Tilaus</a></p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <h3>Miksi vahvistaa?</h3>
+        <p>Vahvistus varmistaa, että vain voit tilata tämän sähköpostiosoitteen.</p>
+    </div>
+    <div data-type="maho-column">
+        <h3>Etkö ole tilannut tilausta?</h3>
+        <p>Ohita tämä sähköposti. Ilman vahvistusta et saa uutiskirjeemme.</p>
+    </div>
+</div>

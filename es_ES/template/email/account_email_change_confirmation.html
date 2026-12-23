@@ -1,0 +1,19 @@
+<!--@subject Confirma tu nuevo correo en {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Confirma tu nuevo email</h1>
+<p>Hola {{htmlescape var=$customer.name}}, hemos recibido una solicitud para cambiar el correo electrónico de tu cuenta en {{var store.getFrontendName()}} a {{htmlescape var=$new_email}}.</p>
+<p>Para confirmar el nuevo correo electrónico, haga clic en el botón. El enlace funciona una vez, durante {{var link_hours}} horas.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Confirmar nuevo email</a></p>
+<p>Hasta que no abras el enlace, tu cuenta mantiene el correo electrónico {{htmlescape var=$customer.email}}.</p>
+<p>Si usted no solicitó este cambio, no haga nada. No cambiamos el correo electrónico sin la confirmación.</p>

@@ -1,4 +1,4 @@
-<!--@subject Login Link for {{var customer.name}} @-->
+<!--@subject Login-Link für {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -6,29 +6,10 @@
 "htmlescape var=$customer.name":"Customer Name",
 "store url=\"customer/account/magiclinklogin/\" _query_token=$customer.rp_token":"Magic Link Login URL"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>{{htmlescape var=$customer.name}},</h1>
-            <p>Sie haben kürzlich einen Login-Link für Ihr Konto angefordert.</p>
-            <p>Klicken Sie auf die Schaltfläche unten, um sich bei Ihrem Konto anzumelden:</p>
-            <table cellspacing="0" cellpadding="0" class="action-button" >
-                <tr>
-                    <td>
-                        <a href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}"><span>Bei Ihrem Konto anmelden</span></a>
-                    </td>
-                </tr>
-            </table>
-            <p>Wenn Sie diesen Login-Link nicht angefordert haben, können Sie diese Nachricht ignorieren.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Bei Ihrem Konto anmelden</h1>
+<p>Hallo {{htmlescape var=$customer.name}}, Sie haben einen Login-Link für Ihr Konto angefordert.</p>
+<p>Klicken Sie auf den Button um sich anzumelden.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}">Bei Ihrem Konto anmelden</a></p>
+<p>Wenn Sie diesen Login-Link nicht angefordert haben, ignorieren Sie diese E-Mail.</p>

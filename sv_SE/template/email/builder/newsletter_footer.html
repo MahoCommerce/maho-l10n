@@ -1,0 +1,8 @@
+<!--@subject E-Post Builder - Nyhetsbrev sidfot @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Du får detta e-postmeddelande eftersom du prenumererar på nyhetsbrevet på {{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Avsluta prenumerationen</a></p>

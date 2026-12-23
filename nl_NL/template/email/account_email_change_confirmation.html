@@ -1,0 +1,19 @@
+<!--@subject Bevestig je nieuwe e-mailadres bij {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url",
+"var logo_url":"Email Logo Image Url",
+"var logo_alt":"Email Logo Image Alt",
+"htmlescape var=$customer.name":"Customer Name",
+"htmlescape var=$customer.email":"Current Customer Email",
+"htmlescape var=$new_email":"New Email",
+"var link_url":"Confirmation Link",
+"var link_hours":"Link Lifetime in Hours"}
+@-->
+<!--@type builder @-->
+
+<h1>Bevestig je nieuwe e-mailadres</h1>
+<p>Hallo {{htmlescape var=$customer.name}}, we hebben een verzoek ontvangen om het e-mailadres van uw account bij {{var store.getFrontendName()}} te wijzigen naar {{htmlescape var=$new_email}}.</p>
+<p>Klik op de knop om de nieuwe e-mail te bevestigen. De link werkt ééns, voor {{var link_hours}} uur.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Bevestig nieuw e-mailadres</a></p>
+<p>Tot je de link opent behoudt je account {{htmlescape var=$customer.email}}.</p>
+<p>Als u niet om deze wijziging hebt gevraagd, doet u dan niets. We wijzigen de e-mail niet zonder bevestiging.</p>

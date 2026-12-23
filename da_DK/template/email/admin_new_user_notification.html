@@ -1,25 +1,11 @@
-<!--@subject New Admin Account {{var user.name}} Created. @-->
+<!--@subject Ny Administrationskonto {{var user.name}} Oprettet. @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
-"var logo_url":"Email Logo Image Url",
-"var logo_alt":"Email Logo Image Alt",
-"htmlescape var=$user.name":"New Admin Name"}
+"htmlescape var=$user.name":"New Admin Name",
+"htmlescape var=$user.email":"New Admin Email"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h1>Ny admin konto notifikation.</h1>
-            <p>En ny admin konto blev oprettet til <b>{{htmlescape var=$user.name}}</b> ved hjælp af e-mail: {{htmlescape var=$user.email}}.</p>
-            <p>Hvis du ikke har anmodet om denne handling, bedes du gennemgå listen over administratorkonti i <a href="{{store url=""}}">din butik</a>.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Ny administratorkonto</h1>
+<p>Nogen lavede en ny admin konto til <strong>{{htmlescape var=$user.name}}</strong>, med e-mail-adressen {{htmlescape var=$user.email}}.</p>
+<p>Hvis du ikke har bedt om denne konto, så tjek listen over administratorbrugere af <a href="{{store url=""}}">din butik</a>.</p>

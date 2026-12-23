@@ -1,0 +1,8 @@
+<!--@subject Οικοδόμος Email - Υποσέλιδο Ενημερωτικού Δελτίου @-->
+<!--@vars
+{"var store.getFrontendName()":"Store Name",
+"store url=\"newsletter/subscriber/unsubscribe\" id=$subscriber.id code=$subscriber.code":"Unsubscribe Url",
+"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
+<p style="text-align: center">Παίρνετε αυτό το email επειδή έχετε εγγραφεί στο ενημερωτικό δελτίο του {{var store.getFrontendName()}}. <a href="{{store url="newsletter/subscriber/unsubscribe" id=$subscriber.id code=$subscriber.code}}">Unsubscribe</a></p>

@@ -1,14 +1,10 @@
-<!--@subject Newsletter unsubscription success @-->
+<!--@subject Du avregistrerar dig från nyhetsbrevet på {{var store.getFrontendName()}} @-->
+<!--@vars
+{"store url=\"\"":"Store Url"}
+@-->
+<!--@type builder @-->
 
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0">
-    <tr>
-        <td class="action-content">
-            <h4>Du har avanmält dig från nyhetsbrevet.</h4>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Du avregistrerar dig</h1>
+<p>Du får inte längre nyhetsbrevet i {{var store.getFrontendName()}}. Vi är ledsna över att se dig gå.</p>
+<p>Har du ändrat dig? Prenumerera igen när som helst med nyhetsbrevet form av vår butik.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url=""}}">Besök butiken</a></p>
