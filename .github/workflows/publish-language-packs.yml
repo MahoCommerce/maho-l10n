@@ -184,6 +184,7 @@ jobs:
             fi
 
             # Commit and push only if something changed. This updates dev-main.
+            cd "${target}"
             if [ -n "$(git status --porcelain)" ]; then
               git add -A
               git commit -m "Publish ${locale} language pack - ${DATE}"
