@@ -7,6 +7,6 @@
         "AFL-3.0"
     ],
     "require": {
-        "mahocommerce/maho": ">={{MAHO_VERSION}} || dev-main"
+        "mahocommerce/maho": "{{MAHO_CONSTRAINT}}"
     }
 }

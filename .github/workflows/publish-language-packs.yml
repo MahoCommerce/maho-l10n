@@ -7,6 +7,10 @@ on:
         description: 'Space-separated locales to publish (e.g. "de_DE fr_FR"), or "all"'
         required: false
         default: 'all'
+      tag:
+        description: 'Tag of the packs, starting with the Maho version they need (e.g. "27.1.0"). Empty: update dev-main only'
+        required: false
+        default: ''
 
 # The upload and the publish never run at the same time, so the translations that the
 # publish downloads belong to the en_US files that it checked.
@@ -44,35 +48,14 @@ jobs:
         id: date
         run: echo "DATE=$(date +'%y.%-m.%-d')" >> "$GITHUB_OUTPUT"
 
-      # Each pack requires at least the last released Maho series (26.11.4 -> 26.11).
-      - name: Get the last Maho release
+      # The tag 27.1.0 is for Maho 27.1 and later. Without a tag, only dev-main changes,
+      # and it is for the main branch of Maho.
+      - name: Check the tag
         id: maho
         env:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
-        run: |
-          set -euo pipefail
-          tag=$(gh release list -R MahoCommerce/maho --exclude-drafts --exclude-pre-releases --limit 100 \
-            --json tagName --jq '.[].tagName' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
-          echo "TAG=${tag}" >> "$GITHUB_OUTPUT"
-          echo "VERSION=${tag%.*}" >> "$GITHUB_OUTPUT"
-          echo "Last Maho release: ${tag}, minimum version of the packs: ${tag%.*}"
-
-      # en_US comes from the main branch of Maho. A template of the next version can
-      # break the emails of the released one, so the packs get a tag only when the
-      # templates are the released ones. Without a tag, only the stores that require
-      # dev-main get the pack. A new CSV string is harmless.
-      - name: Compare the email templates with the released ones
-        id: templates
-        env:
-          TAG: ${{ steps.maho.outputs.TAG }}
-        run: |
-          status=0
-          .build/check-released-templates.sh "$TAG" || status=$?
-          case $status in
-            0) echo "RELEASED=true" >> "$GITHUB_OUTPUT" ;;
-            1) echo "RELEASED=false" >> "$GITHUB_OUTPUT" ;;
-            *) exit "$status" ;;
-          esac
+          TAG: ${{ inputs.tag }}
+        run: .build/check-tag.sh "$TAG" >> "$GITHUB_OUTPUT"
 
       # Pull the latest translations from Crowdin (uses the runner's preinstalled
       # Node/npm). en_US sources are pushed up daily by the separate "Upload
@@ -113,8 +96,8 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
           DATE: ${{ steps.date.outputs.DATE }}
-          MAHO_VERSION: ${{ steps.maho.outputs.VERSION }}
-          RELEASED: ${{ steps.templates.outputs.RELEASED }}
+          MAHO_CONSTRAINT: ${{ steps.maho.outputs.CONSTRAINT }}
+          TAG: ${{ inputs.tag }}
           INPUT_LOCALES: ${{ github.event.inputs.locales }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -169,7 +152,7 @@ jobs:
             sed -e "s/{{LOCALE_LC}}/${locale_lc}/g" \
                 -e "s/{{LOCALE}}/${locale}/g" \
                 -e "s/{{LANG_NAME}}/${langname}/g" \
-                -e "s/{{MAHO_VERSION}}/${MAHO_VERSION}/g" \
+                -e "s/{{MAHO_CONSTRAINT}}/${MAHO_CONSTRAINT}/g" \
                 "${TPL}/composer.json.tpl" > "${target}/composer.json"
             sed -e "s/{{LOCALE_LC}}/${locale_lc}/g" \
                 -e "s/{{LOCALE}}/${locale}/g" \
@@ -188,9 +171,7 @@ jobs:
               cp .github/FUNDING.yml "${target}/.github/FUNDING.yml"
             fi
 
-            # Commit and push only if something changed. Tag also a commit that an
-            # earlier run published without a tag, before the Maho release.
-            cd "${target}"
+            # Commit and push only if something changed. This updates dev-main.
             if [ -n "$(git status --porcelain)" ]; then
               git add -A
               git commit -m "Publish ${locale} language pack - ${DATE}"
@@ -199,16 +180,14 @@ jobs:
               echo "No changes for ${locale}"
             fi
 
-            if [ "$RELEASED" != "true" ]; then
-              echo "No tag for ${locale}: the email templates are not the released ones."
-            elif [ -n "$(git tag --points-at HEAD)" ]; then
-              echo "The last commit of ${locale} already has a tag."
-            elif git rev-parse "${DATE}" >/dev/null 2>&1; then
-              echo "::warning::Tag ${DATE} already exists for ${locale}, skipping tag."
+            if [ -z "$TAG" ]; then
+              echo "No tag for ${locale}, only dev-main."
+            elif git rev-parse "refs/tags/${TAG}" >/dev/null 2>&1; then
+              echo "::warning::Tag ${TAG} already exists for ${locale}, skipping tag."
             else
-              git tag -a "${DATE}" -m "Version ${DATE}"
-              git push origin "${DATE}"
-              echo "Tagged ${locale} with ${DATE}"
+              git tag -a "${TAG}" -m "Version ${TAG}"
+              git push origin "${TAG}"
+              echo "Tagged ${locale} with ${TAG}"
             fi
             cd ..
 

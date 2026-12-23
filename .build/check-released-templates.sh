@@ -26,7 +26,7 @@ if [ "$status" -gt 1 ]; then
 fi
 if [ "$status" -eq 1 ]; then
   echo "$changes" | sed "s#$released/#Maho $tag: #g"
-  echo "::notice::The email templates are not the ones of Maho $tag. The packs get no tag, only dev-main."
+  echo "::error::The email templates are not the ones of Maho $tag. Use a tag of the next Maho version, or no tag."
   exit 1
 fi
 echo "The email templates are the ones of Maho $tag."
