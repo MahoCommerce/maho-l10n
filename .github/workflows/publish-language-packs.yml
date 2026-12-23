@@ -7,10 +7,10 @@ on:
         description: 'Space-separated locales to publish (e.g. "de_DE fr_FR"), or "all"'
         required: false
         default: 'all'
-      tag:
-        description: 'Make a version with the date of today, for the last released Maho. Off: update dev-main only'
-        type: boolean
-        default: false
+      minimum_maho_version:
+        description: 'Minimum Maho version, e.g. "26.11". Leave empty to update only dev-main, without a new version'
+        required: false
+        default: ''
 
 # The upload and the publish never run at the same time, so the translations that the
 # publish downloads belong to the en_US files that it checked.
@@ -48,26 +48,22 @@ jobs:
         id: date
         run: echo "DATE=$(date +'%y.%-m.%-d')" >> "$GITHUB_OUTPUT"
 
-      # A version requires at least the last released Maho series (26.11.4 -> 26.11).
-      # en_US comes from the main branch of Maho, and an email template of the next
-      # version can break the emails of the released one. So a version needs the
-      # released templates. Without a version, only dev-main changes, and it is for the
-      # main branch of Maho.
+      # With a minimum version, each pack gets a tag with the date. Without it, only
+      # dev-main changes, and it is for the main branch of Maho.
       - name: Get the Maho version that the packs require
         id: maho
         env:
-          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
-          MAKE_TAG: ${{ inputs.tag }}
+          MINIMUM: ${{ inputs.minimum_maho_version }}
         run: |
           set -euo pipefail
-          if [ "$MAKE_TAG" != "true" ]; then
+          if [ -z "$MINIMUM" ]; then
             echo "CONSTRAINT=dev-main" >> "$GITHUB_OUTPUT"
-            exit 0
+          elif [[ "$MINIMUM" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "CONSTRAINT=>=${MINIMUM} || dev-main" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::\"${MINIMUM}\" is not a Maho version. Use for example 26.11."
+            exit 1
           fi
-          release=$(gh release list -R MahoCommerce/maho --exclude-drafts --exclude-pre-releases --limit 100 \
-            --json tagName --jq '.[].tagName' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
-          .build/check-released-templates.sh "$release"
-          echo "CONSTRAINT=>=${release%.*} || dev-main" >> "$GITHUB_OUTPUT"
 
       # Pull the latest translations from Crowdin (uses the runner's preinstalled
       # Node/npm). en_US sources are pushed up daily by the separate "Upload
@@ -109,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
           DATE: ${{ steps.date.outputs.DATE }}
           MAHO_CONSTRAINT: ${{ steps.maho.outputs.CONSTRAINT }}
-          MAKE_TAG: ${{ inputs.tag }}
+          MINIMUM: ${{ inputs.minimum_maho_version }}
           INPUT_LOCALES: ${{ github.event.inputs.locales }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -192,7 +188,7 @@ jobs:
               echo "No changes for ${locale}"
             fi
 
-            if [ "$MAKE_TAG" != "true" ]; then
+            if [ -z "$MINIMUM" ]; then
               echo "No tag for ${locale}, only dev-main."
             elif git rev-parse "refs/tags/${DATE}" >/dev/null 2>&1; then
               echo "::warning::Tag ${DATE} already exists for ${locale}, skipping tag."
