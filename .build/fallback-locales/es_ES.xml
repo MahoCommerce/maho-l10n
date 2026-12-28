@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-License-Identifier: AFL-3.0
+-->
+<config>
+    <global>
+        <locale>
+            <fallback>
+                <es_AR>es_ES</es_AR>
+                <es_BO>es_ES</es_BO>
+                <es_CL>es_ES</es_CL>
+                <es_CO>es_ES</es_CO>
+                <es_CR>es_ES</es_CR>
+                <es_MX>es_ES</es_MX>
+                <es_PA>es_ES</es_PA>
+                <es_PE>es_ES</es_PE>
+                <es_VE>es_ES</es_VE>
+            </fallback>
+        </locale>
+    </global>
+</config>

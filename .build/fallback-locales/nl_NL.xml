@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+SPDX-License-Identifier: AFL-3.0
+-->
+<config>
+    <global>
+        <locale>
+            <fallback>
+                <nl_BE>nl_NL</nl_BE>
+            </fallback>
+        </locale>
+    </global>
+</config>

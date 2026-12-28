@@ -160,6 +160,13 @@ jobs:
             mkdir -p "${target}/app/locale/${locale}"
             rsync -a "${locale}/" "${target}/app/locale/${locale}/"
 
+            # The regional locales that use the texts of this pack. Maho reads
+            # each file in app/etc/modules, also without a module.
+            if [ -f ".build/fallback-locales/${locale}.xml" ]; then
+              mkdir -p "${target}/app/etc/modules"
+              cp ".build/fallback-locales/${locale}.xml" "${target}/app/etc/modules/Maho_Language_${locale}.xml"
+            fi
+
             # Render generated metadata from templates.
             sed -e "s/{{LOCALE_LC}}/${locale_lc}/g" \
                 -e "s/{{LOCALE}}/${locale}/g" \
