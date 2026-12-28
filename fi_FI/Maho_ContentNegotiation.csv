@@ -13,6 +13,8 @@
 "Images","Kuvat"
 "In stock","Varastossa olevat"
 "Limited availability","Rajoitettu saatavuus"
+"lowest price in the %d days before the reduction: %s","Alin hinta %d päivää ennen alennusta: %s"
+"lowest recorded price before the reduction: %s","alin tallennettu hinta ennen alennusta: %s"
 "Markdown for AI agents","tekoälyn agenttien markkinointi"
 "Not Found","Ei Löytynyt"
 "One route prefix per line, as module/controller/action. Only these pages get a markdown version. A route needs a renderer declared under global/contentnegotiation/renderers in a config.xml.","Yksi reitin etuliite per rivi, moduuli/ohjain/toiminto. Vain näillä sivuilla saat markdown-version. Reitti tarvitsee renderoijan, joka on ilmoitettu config.xml:n globaalisten/sisältöneuvottelujen/renderoijien alla."

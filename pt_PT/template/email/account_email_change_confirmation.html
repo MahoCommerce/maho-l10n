@@ -11,9 +11,9 @@
 @-->
 <!--@type builder @-->
 
-<h1>Confirme o seu novo email</h1>
-<p>Olá {{htmlescape var=$customer.name}}, recebemos um pedido para alterar o e-mail de sua conta em {{var store.getFrontendName()}} para {{htmlescape var=$new_email}}.</p>
-<p>Para confirmar o novo e-mail, clique no botão. O link funciona uma vez, por {{var link_hours}} horas.</p>
-<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Confirmar o novo e-mail</a></p>
-<p>Até que você abra o link, sua conta mantém o e-mail {{htmlescape var=$customer.email}}.</p>
-<p>Se não solicitaram esta mudança, não façam nada. Não alteramos o e-mail sem a confirmação.</p>
+<h1>Confirme o seu novo e-mail</h1>
+<p>Olá, {{htmlescape var=$customer.name}}. Recebemos um pedido para alterar o e-mail da sua conta em {{var store.getFrontendName()}} para {{htmlescape var=$new_email}}.</p>
+<p>Para confirmar o novo e-mail, clique no botão. O link funciona uma única vez, durante {{var link_hours}} horas.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{var link_url}}">Confirmar novo e-mail</a></p>
+<p>Até abrir o link, a sua conta mantém o e-mail {{htmlescape var=$customer.email}}.</p>
+<p>Se não pediu esta alteração, não precisa de fazer nada. Não alteramos o e-mail sem a confirmação.</p>

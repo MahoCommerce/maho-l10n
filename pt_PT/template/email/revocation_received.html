@@ -1,4 +1,4 @@
-<!--@subject Confirmação do recibo de sua revogação (pedido {{var order_reference}}) @-->
+<!--@subject Confirmação de receção da sua declaração de resolução (encomenda {{var order_reference}}) @-->
 <!--@vars
 {"htmlescape var=$customer_name":"Customer Name",
 "htmlescape var=$customer_email":"Customer Email",
@@ -11,23 +11,23 @@
 @-->
 <!--@type builder @-->
 
-<h1>Confirmação de recibo de sua revogação</h1>
-<p>Dear {{htmlescape var=$customer_name}},</p>
-<p>confirmaremos se sua declaração de revogação foi <strong>recebida</strong>.</p>
+<h1>Confirmação de receção da sua declaração de resolução</h1>
+<p>Olá, {{htmlescape var=$customer_name}},</p>
+<p>confirmamos que a sua declaração de resolução foi <strong>recebida</strong>.</p>
 <div data-type="maho-columns" data-preset="2-equal" data-background="muted">
     <div data-type="maho-column">
         <p><strong>Número de referência</strong><br>#{{var request_id}}</p>
-        <p><strong>Received at</strong><br>{{var received_store}}<br>{{var received_utc}}</p>
+        <p><strong>Recebido em</strong><br>{{var received_store}}<br>{{var received_utc}}</p>
     </div>
     <div data-type="maho-column">
         <p><strong>Nome</strong><br>{{htmlescape var=$customer_name}}</p>
-        <p><strong>Email</strong><br>{{htmlescape var=$customer_email}}</p>
-        <p><strong>Order reference</strong><br>{{htmlescape var=$order_reference}}</p>
+        <p><strong>E-mail</strong><br>{{htmlescape var=$customer_email}}</p>
+        <p><strong>Referência da encomenda</strong><br>{{htmlescape var=$order_reference}}</p>
     </div>
 </div>
 <p>{{depend reason}}</p>
-<h4>Motivo fornecido (voluntário)</h4>
+<h4>Motivo indicado (voluntário)</h4>
 <blockquote><p>{{htmlescape var=$reason}}</p></blockquote>
 <p>{{/depend}}</p>
-<p>Esta mensagem confirma apenas o recebimento da sua declaração. A validade da revogação será avaliada e informaremos você separadamente sobre o processamento posterior.</p>
-<p>Por favor, mantenha o número de referência para qualquer comunicação de acompanhamento.</p>
+<p>Esta mensagem confirma apenas a receção da sua declaração. A validade da resolução será avaliada e informá-lo-emos em separado sobre o processamento posterior.</p>
+<p>Guarde o número de referência para qualquer comunicação posterior.</p>

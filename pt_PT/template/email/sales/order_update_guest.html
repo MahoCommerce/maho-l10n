@@ -1,4 +1,4 @@
-<!--@subject {{var store.getFrontendName()}}: Ordem # {{var order.increment_id}} atualização @-->
+<!--@subject {{var store.getFrontendName()}}: Atualização da encomenda # {{var order.increment_id}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -11,9 +11,9 @@
 @-->
 <!--@type builder @-->
 
-<h1>Seu pedido foi atualizado</h1>
-<p>Olá {{htmlescape var=$billing.getName()}}, seu pedido <strong>#{{var order.increment_id}}</strong> agora tem o status <strong>{{var order.getStatusLabel()}}</strong>.</p>
+<h1>A sua encomenda tem uma atualização</h1>
+<p>Olá, {{htmlescape var=$billing.getName()}}. A sua encomenda <strong>#{{var order.increment_id}}</strong> tem agora o estado <strong>{{var order.getStatusLabel()}}</strong>.</p>
 <p>{{if comment}}</p>
 <blockquote><p>{{var comment}}</p></blockquote>
 <p>{{/if}}</p>
-<p>Se você tem uma pergunta sobre seu pedido, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>
+<p>Se tiver alguma questão sobre a sua encomenda, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue-nos para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

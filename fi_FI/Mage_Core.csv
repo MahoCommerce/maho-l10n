@@ -96,6 +96,7 @@
 "Could not add the test email to the queue. Please check the error logs.","Testisähköpostia ei voitu lisätä jonoon. Ole hyvä ja tarkista virhelokit."
 "Could not open a connection for ""%s"".","Yhteyttä ei voitu avata kohteelle ""%s""."
 "Could not write sanitized SVG file.","Ei voitu kirjoittaa sanitioitua SVG-tiedostoa."
+"Could not write the image file.","Kuvatiedostoa ei voitu kirjoittaa."
 "Countries Options","Maiden Asetukset"
 "Country","Maa"
 "Create Store","Luo Kauppa"

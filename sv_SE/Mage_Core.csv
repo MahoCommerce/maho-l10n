@@ -96,6 +96,7 @@
 "Could not add the test email to the queue. Please check the error logs.","Det gick inte att lägga till testmeddelandet i kön. Kontrollera felloggarna."
 "Could not open a connection for ""%s"".","Kunde inte öppna en kontakt för ""%s""."
 "Could not write sanitized SVG file.","Kunde inte skriva sanitized SVG-fil."
+"Could not write the image file.","Kunde inte skriva bildfilen."
 "Countries Options","Länder alternativ"
 "Country","Land"
 "Create Store","Skapa butik"

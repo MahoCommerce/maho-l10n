@@ -115,5 +115,5 @@
 "Welcome to Maho's Installation Wizard","Καλώς ήλθατε στον Οδηγό Εγκατάστασης του Maho"
 "Would you like to install sample products and content? This helps you explore Maho features with realistic demo data.","Θα θέλατε να εγκαταστήσετε δείγματα προϊόντων και περιεχομένου? Αυτό σας βοηθά να εξερευνήσετε Maho χαρακτηριστικά με ρεαλιστικά demo δεδομένα."
 "You're All Set","Είστε Όλος Ο Ρυθμός"
-"You can specify server port, ex.: localhost:3307<br>If you are not using default UNIX socket, you can specify it here instead of host, ex.: /var/run/mysqld/mysqld.sock","Μπορείτε να καθορίσετε θύρα διακομιστή, π. χ. localhost:3307<br>Εάν δεν χρησιμοποιείτε την προεπιλεγμένη υποδοχή UNIX, μπορείτε να την καθορίσετε εδώ αντί του κεντρικού υπολογιστή, π.χ.: /var/run/mysqld/mysqld.sock"
+"You can specify server port, ex.: 127.0.0.1:3307<br>If you are not using default UNIX socket, you can specify it here instead of host, ex.: /var/run/mysqld/mysqld.sock","Μπορείτε να καθορίσετε θύρα διακομιστή, π.χ.: 127.0.0. :3307<br>Εάν δεν χρησιμοποιείτε την προεπιλεγμένη υποδοχή UNIX, μπορείτε να την καθορίσετε εδώ αντί του κεντρικού υπολογιστή, π.χ.: /var/run/mysqld/mysqld.sock"
 "You can specify server port, ex.: localhost:5432","Μπορείτε να καθορίσετε τη θύρα διακομιστή, π.χ.: localhost: 5432"

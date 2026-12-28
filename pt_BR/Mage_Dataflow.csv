@@ -15,7 +15,7 @@
 "Invalid file path.","Caminho do arquivo inválido."
 "Invalid file type.","Tipo de arquivo inválido."
 "Invalid node.","Servidor inválido."
-"Less than a minute","Menos que number@@0 minutos"
+"Less than a minute","Menos de um minuto"
 "Link: %s","Link: %s"
 "Loaded successfully: ""%s"".","Carregado com sucesso: ""%s""."
 "Memory Used: %s","Memória usada: %s"

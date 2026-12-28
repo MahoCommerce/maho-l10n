@@ -15,6 +15,7 @@
 "Are you sure?","Är du säker?"
 "Are you sure you want to delete this sequence step?","Är du säker på att du vill ta bort denna sekvens steg?"
 "Are you sure you want to refresh this segment?","Är du säker på att du vill uppdatera detta segment?"
+"A segment condition has a list without a number.","Ett segmenttillstånd har en lista utan ett tal."
 "Assign to Website","Tilldela till webbplats"
 "At least one email sequence is required when automation is enabled.","Minst en e-postsekvens krävs när automatisering är aktiverad."
 "Automatic","Automatisk"

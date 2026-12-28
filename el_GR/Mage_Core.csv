@@ -96,6 +96,7 @@
 "Could not add the test email to the queue. Please check the error logs.","Δεν ήταν δυνατή η προσθήκη δοκιμαστικού email στην ουρά. Παρακαλώ ελέγξτε τα αρχεία καταγραφής σφαλμάτων."
 "Could not open a connection for ""%s"".","Αδυναμία ανοίγματος σύνδεσης για το ""%s""."
 "Could not write sanitized SVG file.","Αδύνατη η εγγραφή του αρχείου SVG."
+"Could not write the image file.","Δεν ήταν δυνατή η εγγραφή του αρχείου εικόνας."
 "Countries Options","Επιλογές Χωρών"
 "Country","Χώρα"
 "Create Store","Δημιουργία Καταστήματος"

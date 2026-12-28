@@ -115,5 +115,5 @@
 "Welcome to Maho's Installation Wizard","Välkommen till Mahos installationsguide"
 "Would you like to install sample products and content? This helps you explore Maho features with realistic demo data.","Vill du installera provprodukter och innehåll? Detta hjälper dig att utforska Maho funktioner med realistiska demodata."
 "You're All Set","Du är alla inställda"
-"You can specify server port, ex.: localhost:3307<br>If you are not using default UNIX socket, you can specify it here instead of host, ex.: /var/run/mysqld/mysqld.sock","Du kan ange serverport, ex. localhost:3307<br>Om du inte använder standard UNIX-uttag kan du ange det här istället för värd, ex.: /var/run/mysqld/mysqld.sock"
+"You can specify server port, ex.: 127.0.0.1:3307<br>If you are not using default UNIX socket, you can specify it here instead of host, ex.: /var/run/mysqld/mysqld.sock","Du kan ange serverport, ex.: 127.0.0. :3307<br>Om du inte använder standard UNIX-uttag kan du ange det här istället för värd, ex.: /var/run/mysqld/mysqld.sock"
 "You can specify server port, ex.: localhost:5432","Du kan ange serverport, ex.: localhost:5432"

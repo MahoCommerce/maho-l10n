@@ -13,6 +13,8 @@
 "Images","Εικόνες"
 "In stock","Σε απόθεμα"
 "Limited availability","Περιορισμένη διαθεσιμότητα"
+"lowest price in the %d days before the reduction: %s","χαμηλότερη τιμή στο %d ημέρες πριν τη μείωση: %s"
+"lowest recorded price before the reduction: %s","χαμηλότερη καταγεγραμμένη τιμή πριν τη μείωση: %s"
 "Markdown for AI agents","Markdown για πράκτορες τεχνητής νοημοσύνης"
 "Not Found","Δεν Βρέθηκε"
 "One route prefix per line, as module/controller/action. Only these pages get a markdown version. A route needs a renderer declared under global/contentnegotiation/renderers in a config.xml.","Ένα πρόθεμα διαδρομής ανά γραμμή, ως ενότητα/ελεγκτή/ενέργεια. Μόνο αυτές οι σελίδες λαμβάνουν μια έκδοση markdown. Μια διαδρομή χρειάζεται έναν συσκευή αναπαραγωγής που έχει δηλωθεί στο πλαίσιο του καθολικού/contentnegotiation/renderers σε ένα config.xml."

@@ -1,4 +1,4 @@
-<!--@subject Sua solicitação de eliminação foi confirmada @-->
+<!--@subject O seu pedido de apagamento está confirmado @-->
 <!--@vars
 {"htmlescape var=$email":"Email",
 "var scheduled_date":"Erasure Date",
@@ -9,12 +9,12 @@
 @-->
 <!--@type builder @-->
 
-<h1>Sua solicitação de eliminação foi confirmada</h1>
-<p>Em {{var scheduled_date}}, nós deletamos os dados pessoais de {{htmlescape var=$email}}.</p>
+<h1>O seu pedido de apagamento está confirmado</h1>
+<p>Em {{var scheduled_date}}, eliminaremos os dados pessoais de {{htmlescape var=$email}}.</p>
 <p>{{depend needs_approval}}</p>
-<p>Nossa equipe verifica cada pedido de eliminação primeiro. Se não conseguirmos excluir os dados, entraremos em contato com você.</p>
+<p>A nossa equipa verifica primeiro cada pedido de apagamento. Se não for possível eliminar os dados, entraremos em contacto consigo.</p>
 <p>{{/depend}}</p>
-<p>Mantemos seus pedidos e faturas porque a lei exige.</p>
+<p>Conservamos as suas encomendas e faturas, porque a lei o exige.</p>
 <p>{{depend account_url}}</p>
-<p>Você mudou de ideia? <a href="{{var account_url}}">Cancel the request</a> before that date.</p>
+<p>Mudou de ideias? <a href="{{var account_url}}">Cancelar o pedido</a> antes dessa data.</p>
 <p>{{/depend}}</p>

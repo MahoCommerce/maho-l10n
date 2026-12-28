@@ -53,7 +53,7 @@
 "Minimum Submit Time (Seconds)","Tiempo mínimo de envío (segundos)"
 "Must only acknowledge receipt of the declaration, never acceptance.","Sólo debe reconocer la recepción de la declaración, nunca la aceptación."
 "Name","Nombre"
-"No","Nu"
+"No","No"
 "No (self-asserted via the public form)","No (autocomprobado a través de la forma pública)"
 "No order could be matched to this request. The customer typed ""%s"".","Ningún pedido pudo ser comparado con esta solicitud. El cliente escribió ""%s""."
 "No order found for increment ID ""%s"".","No se encontró ningún pedido para incrementar ID ""%s""."

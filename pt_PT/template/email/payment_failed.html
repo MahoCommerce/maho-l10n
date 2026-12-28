@@ -1,4 +1,4 @@
-<!--@subject Transação de Pagamento Falhou Lembrete @-->
+<!--@subject Aviso de falha na transação de pagamento @-->
 <!--@vars
 {"htmlescape var=$reason":"Transaction Failed Reason",
 "var checkoutType":"Checkout Type",
@@ -23,19 +23,19 @@
     <tr>
         <td>
             <p>
-                <b>Reason</b><br>
+                <b>Motivo</b><br>
                 {{htmlescape var=$reason}}
             </p>
             <p>
-                <b>Tipo de check-out</b><br>
+                <b>Tipo de finalização da compra</b><br>
                 {{var checkoutType}}
             </p>
             <p>
-                <b>Customer:</b><br>
+                <b>Cliente:</b><br>
                 <a href="mailto:{{htmlescape var=$customerEmail}}">{{htmlescape var=$customer}}</a> &lt;{{htmlescape var=$customerEmail}}&gt;
             </p>
             <p>
-                <b>Items</b><br>
+                <b>Artigos</b><br>
                 {{var items}}
             </p>
             <p>
@@ -43,15 +43,15 @@
                 {{var total}}
             </p>
             <p>
-                <b>Endereço de Cobrança:</b><br>
+                <b>Morada de faturação:</b><br>
                 {{var billingAddress.format('html')}}
             </p>
             <p>
-                <b>Endereço de Entrega:</b><br>
+                <b>Morada de envio:</b><br>
                 {{var shippingAddress.format('html')}}
             </p>
             <p>
-                <b>Método de Envio:</b><br>
+                <b>Método de envio:</b><br>
                 {{htmlescape var=$shippingMethod}}
             </p>
             <p>
@@ -59,7 +59,7 @@
                 {{htmlescape var=$paymentMethod}}
             </p>
             <p>
-                <b>Data & Hora:</b><br>
+                <b>Data e hora:</b><br>
                 {{var dateAndTime}}
             </p>
         </td>

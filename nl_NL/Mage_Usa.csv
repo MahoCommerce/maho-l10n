@@ -300,7 +300,7 @@
 "There is no items in this order","Er zijn geen items in deze bestelling"
 "The response is in wrong format.","Het antwoord heeft een verkeerd formaat."
 "The Secret Key of your project on the FedEx Developer Portal.","De geheime sleutel van uw project in het FedEx Developer Portal."
-"Title","Aanspreektitel"
+"Title","Titel"
 "To obtain your Client ID/Secret you have to:<br>- Register to <a href='https://developer.ups.com' target=_blank>https://developer.ups.com</a><br>- Go to My Apps -> Add Apps and fill all data<br>- Add Rating, Authorization, Shipping, TimeInTransit, Tracking products to the app","Om uw Client ID/Secret te verkrijgen moet u:<br>- Registreer voor <a href='https://developer.ups.com' target=_blank>https://developer.ups. om</a><br>- Ga naar Mijn Apps -> Apps toevoegen en vul alle gegevens in<br>- Voeg beoordeling toe, Autorisatie, Verzending, Tijdinvoering, Tracking producten naar de app"
 "Tracking Page URL","URL van de traceerpagina"
 "Tracking REST URL","REST URL volgen"

@@ -2,12 +2,12 @@
 SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
 SPDX-License-Identifier: OSL-3.0
 -->
-<!--@subject [{{var store_name}}] Feed falhou: {{var feed_name}} @-->
+<!--@subject [{{var store_name}}] Falha no feed: {{var feed_name}} @-->
 
 <body>
-    <h2>Feed {{var failure_type}} Falhou</h2>
+    <h2>Falha no feed: {{var failure_type}}</h2>
 
-    <p>Feed "<strong>{{var feed_name}}</strong>" falhou em completar.</p>
+    <p>O feed "<strong>{{var feed_name}}</strong>" não foi concluído.</p>
 
     <h3>Erros:</h3>
     <pre style="background: #f5f5f5; padding: 10px; border: 1px solid #ddd;">{{var error_list}}</pre>
@@ -15,11 +15,11 @@ SPDX-License-Identifier: OSL-3.0
     <h3>Detalhes do feed:</h3>
     <table style="border-collapse: collapse;">
         <tr>
-            <td style="padding: 5px 15px 5px 0; font-weight: bold;">Última tentativas</td>
+            <td style="padding: 5px 15px 5px 0; font-weight: bold;">Última tentativa:</td>
             <td>{{var timestamp}}</td>
         </tr>
         <tr>
-            <td style="padding: 5px 15px 5px 0; font-weight: bold;">Tipo de Alimentação:</td>
+            <td style="padding: 5px 15px 5px 0; font-weight: bold;">Tipo de feed:</td>
             <td>{{var platform}}</td>
         </tr>
         <tr>
@@ -29,10 +29,10 @@ SPDX-License-Identifier: OSL-3.0
     </table>
 
     <p style="margin-top: 20px;">
-        <a href="{{var admin_log_url}}" style="background: #eb5202; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 3px;">Ver Feed</a>
+        <a href="{{var admin_log_url}}" style="background: #eb5202; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 3px;">Ver feed</a>
     </p>
 
     <p style="margin-top: 30px; color: #666; font-size: 12px;">
-        Esta notificação foi enviada porque o feed está configurado para notificar sobre falha.
+        Esta notificação foi enviada porque o feed está configurado para notificar em caso de falha.
     </p>
 </body>

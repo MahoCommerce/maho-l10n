@@ -58,7 +58,7 @@
 "No order could be matched to this request. The customer typed ""%s"".","Δεν ήταν δυνατή η αντιστοίχιση παραγγελίας με αυτό το αίτημα. Ο πελάτης πληκτρολογήθηκε ""%s""."
 "No order found for increment ID ""%s"".","Δεν βρέθηκε παραγγελία για αναγνωριστικό προσαύξησης ""%s""."
 "Only invisible background measures are used (honeypot, submit timing, invisible captcha).<br>Manual CAPTCHAs and email verification links are legally inadmissible for the revocation form. The limits of the form are under System > Configuration > Advanced > System > Rate limit.","Χρησιμοποιούνται μόνο αόρατα μέτρα υποβάθρου (μέλις, υποβολή χρονομέτρησης, αόρατο captcha).<br>Εγχειρίδιο CAPTCHAs και σύνδεσμοι επαλήθευσης email είναι νομικά απαράδεκτοι για τη φόρμα ανάκλησης. Τα όρια της φόρμας είναι στο System > Configuration > Advanced > System > Rate limit."
-"Order","Σειρά"
+"Order","Παραγγελία"
 "Order not found","Η παραγγελία δεν βρέθηκε"
 "Order Number","Αριθμός Παραγγελίας"
 "Order Reference","Κωδικός Παραγγελίας"

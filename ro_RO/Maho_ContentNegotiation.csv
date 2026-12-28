@@ -13,6 +13,8 @@
 "Images","Imagini"
 "In stock","În stoc"
 "Limited availability","Disponibilitate limitată"
+"lowest price in the %d days before the reduction: %s","cel mai mic preț în %d zile înainte de reducere: %s"
+"lowest recorded price before the reduction: %s","cel mai mic preț înregistrat înainte de reducere: %s"
 "Markdown for AI agents","Markdown pentru agenți AI"
 "Not Found","Nu s-a găsit"
 "One route prefix per line, as module/controller/action. Only these pages get a markdown version. A route needs a renderer declared under global/contentnegotiation/renderers in a config.xml.","O singură rută prefix pe linie, ca modul/controller/acţiune. Numai aceste pagini primesc o versiune de marcaj. O rută necesită un dispozitiv de redare declarat sub glob/contentnegociere/renderers într-o config.xml."

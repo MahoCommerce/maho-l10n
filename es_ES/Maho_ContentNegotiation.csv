@@ -13,6 +13,8 @@
 "Images","Imágenes"
 "In stock","En stock"
 "Limited availability","Disponibilidad limitada"
+"lowest price in the %d days before the reduction: %s","precio más bajo en el %d días antes de la reducción: %s"
+"lowest recorded price before the reduction: %s","menor precio registrado antes de la reducción: %s"
 "Markdown for AI agents","Markdown para los agentes IA"
 "Not Found","No encontrado"
 "One route prefix per line, as module/controller/action. Only these pages get a markdown version. A route needs a renderer declared under global/contentnegotiation/renderers in a config.xml.","Un prefijo de ruta por línea, como módulo/controlador/acción. Sólo estas páginas obtienen una versión de markdown. Una ruta necesita un renderer declarado bajo global/contentnegotiation/renderers en un config.xml."

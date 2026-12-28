@@ -13,6 +13,8 @@
 "Images","Bilder"
 "In stock","I lager"
 "Limited availability","Begränsad tillgänglighet"
+"lowest price in the %d days before the reduction: %s","lägsta pris i %d dagarna före reducering: %s"
+"lowest recorded price before the reduction: %s","lägsta bokade pris före reduktion: %s"
 "Markdown for AI agents","Markdown för AI-agenter"
 "Not Found","Hittades inte"
 "One route prefix per line, as module/controller/action. Only these pages get a markdown version. A route needs a renderer declared under global/contentnegotiation/renderers in a config.xml.","Ett ruttprefix per rad, som modul/styrenhet/åtgärd. Endast dessa sidor får en markdownversion. En ruttplan behöver en renderare deklarerad under global/contentnegotiation/renderare i en config.xml."

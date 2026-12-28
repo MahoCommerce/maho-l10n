@@ -131,7 +131,7 @@
 "Please use numbers only in ""category_id"" field.","Por favor, use números apenas no campo ""category_id""."
 "Please use numbers only in ""qty_increments"" field. Please avoid spaces or other characters such as dots or commas.","Por favor, use números apenas no campo ""qty_increments"" no campo. Por favor, evite espaços ou outros caracteres, como pontos ou vírgulas."
 "Position","Posição"
-"Price","Quantidade"
+"Price","Preço"
 "Price Including Tax","Preço incluindo impostos"
 "Product","Produto:"
 "Product and Custom Options Name","Nome personalizado das opções do produto"

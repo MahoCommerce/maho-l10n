@@ -1,4 +1,4 @@
-<!--@subject Você recebeu um Gift Card de {{var store.getFrontendName()}}! @-->
+<!--@subject Recebeu um cartão-presente de {{var store.getFrontendName()}}! @-->
 <!--@vars
 {"htmlescape var=$recipient_name":"Recipient Name",
 "htmlescape var=$sender_name":"Sender Name",
@@ -10,24 +10,24 @@
 @-->
 <!--@type builder @-->
 
-<h1>Você recebeu um cartão de presente</h1>
-<p>Hello {{htmlescape var=$recipient_name}},</p>
-<p><strong>{{htmlescape var=$sender_name}}</strong> enviou um vale-presente de {{var store.getFrontendName()}}.</p>
+<h1>Recebeu um cartão-presente</h1>
+<p>Olá, {{htmlescape var=$recipient_name}}.</p>
+<p><strong>{{htmlescape var=$sender_name}}</strong> enviou-lhe um cartão-presente de {{var store.getFrontendName()}}.</p>
 <div data-type="maho-columns" data-preset="2-equal" data-background="muted">
     <div data-type="maho-column">
-        <p><strong>código de cartão de presente</strong><br>{{var code}}</p>
+        <p><strong>Código do cartão-presente</strong><br>{{var code}}</p>
     </div>
     <div data-type="maho-column">
         <p><strong>Valor</strong><br>{{var formatted_amount}}</p>
         <p>{{depend expiry_date}}</p>
-        <p><strong>válido até</strong><br>{{var expiry_date}}</p>
+        <p><strong>Válido até</strong><br>{{var expiry_date}}</p>
         <p>{{/depend}}</p>
     </div>
 </div>
 <p>{{depend message}}</p>
-<h4>Mensagem da {{htmlescape var=$sender_name}}</h4>
+<h4>Mensagem de {{htmlescape var=$sender_name}}</h4>
 <blockquote><p>{{htmlescape var=$message}}</p></blockquote>
 <p>{{/depend}}</p>
-<p>Para usar seu cartão de presente, insira o código no checkout.</p>
-<p>Se tiver uma pergunta, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue para <a href="tel:{{var store_phone}}">{{var store_phone}}</a>{{/depend}}.</p>
+<p>Para utilizar o seu cartão-presente, introduza o código ao finalizar a compra.</p>
+<p>Se tiver alguma questão, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue-nos para <a href="tel:{{var store_phone}}">{{var store_phone}}</a>{{/depend}}.</p>
 <p>Boas compras!</p>

@@ -50,7 +50,7 @@
 "Links bought","Link-uri cumpărate"
 "Links can be purchased separately","Linkurile pot fi achiziționate separat"
 "linkUrl is required for url type links","linkUrl este necesar pentru link-uri de tip url"
-"Link URL Prefixes Allowed on Non-Public Hosts","Prefixe URL legchar@@0turi achar@@1teptate pe gazdele non-publice"
+"Link URL Prefixes Allowed on Non-Public Hosts","Prefixe URL de legătură acceptate pe gazdele non-publice"
 "Link URLs are fetched only from public hosts. List one URL prefix per line (with the trailing slash) to permit an internal file server.","URL-urile link-urilor sunt preluate doar de la gazdele publice. Listează un prefix URL pe linie (cu trailing slash) pentru a permite un server de fişiere interne."
 "List","Listă"
 "Max. Downloads","Max. Descărcări"

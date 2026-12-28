@@ -15,7 +15,7 @@
 "Can not determine attribute filter type","Kan attribuut-filtertype niet bepalen"
 "Can not find required columns: %s","Kan de vereiste kolommen niet vinden: %s"
 "Cannot get table status for %s","Kan geen tabelstatus krijgen voor %s"
-"Categories","Categoriechar@@0n"
+"Categories","Categorieën"
 "Check Data","Gegevens controleren"
 "Checked rows: %d, checked entities: %d, invalid rows: %d, total errors: %d","Gecontroleerde rijen: %d, gecontroleerde entiteiten: %d, ongeldige rijen: %d, totaal fouten: %d"
 "Column names: ""%s"" are invalid","Kolomnamen: ""%s"" zijn ongeldig"

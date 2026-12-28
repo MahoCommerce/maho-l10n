@@ -52,7 +52,7 @@
 "Merchant Notification Template","Szablon powiadomienia sprzedawcy"
 "Minimum Submit Time (Seconds)","Minimalny czas przesyłania (sekundy)"
 "Must only acknowledge receipt of the declaration, never acceptance.","Należy jedynie potwierdzić odbiór deklaracji, nigdy nie akceptują."
-"Name","Nazwisko"
+"Name","Nazwa"
 "No","Nie"
 "No (self-asserted via the public form)","Nie (zadawane samodzielnie w formie publicznej)"
 "No order could be matched to this request. The customer typed ""%s"".","Żadne zamówienie nie może być dopasowane do tego żądania. Klient wpisany ""%s""."

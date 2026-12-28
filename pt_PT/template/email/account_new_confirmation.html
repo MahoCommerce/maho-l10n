@@ -11,17 +11,17 @@
 @-->
 <!--@type builder @-->
 
-<h1>Confirme seu e-mail</h1>
-<p>Olá {{htmlescape var=$customer.name}}, você deve confirmar seu e-mail {{htmlescape var=$customer.email}} antes de usá-lo para fazer login em nossa loja.</p>
-<p>Para entrar, use esses valores:</p>
+<h1>Confirme o seu e-mail</h1>
+<p>Olá, {{htmlescape var=$customer.name}}. Tem de confirmar o seu e-mail {{htmlescape var=$customer.email}} antes de o utilizar para iniciar sessão na nossa loja.</p>
+<p>Para iniciar sessão, utilize estes dados:</p>
 <div data-type="maho-columns" data-preset="2-equal" data-background="muted">
     <div data-type="maho-column">
         <p><strong>E-mail</strong><br>{{htmlescape var=$customer.email}}</p>
     </div>
     <div data-type="maho-column">
-        <p><strong>Senha</strong><br>A senha que você configurou quando criou sua conta</p>
+        <p><strong>Palavra-passe</strong><br>A palavra-passe que definiu quando criou a sua conta</p>
     </div>
 </div>
-<p>Clique no botão para confirmar seu email e fazer login imediatamente. O link funciona apenas uma vez.</p>
+<p>Clique no botão para confirmar o seu e-mail e iniciar sessão de imediato. O link funciona uma única vez.</p>
 <p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/confirm/" _query_id=$customer.id _query_key=$customer.confirmation _query_back_url=$back_url}}">Confirmar conta</a></p>
-<p>Se tiver uma pergunta, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>
+<p>Se tiver alguma questão, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue-nos para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

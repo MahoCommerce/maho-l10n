@@ -115,5 +115,5 @@
 "Welcome to Maho's Installation Wizard","Bienvenido al asistente de instalación de Maho"
 "Would you like to install sample products and content? This helps you explore Maho features with realistic demo data.","¿Le gustaría instalar productos de muestra y contenido? Esto le ayuda a explorar las características de Maho con datos de demostración realistas."
 "You're All Set","Estás listo"
-"You can specify server port, ex.: localhost:3307<br>If you are not using default UNIX socket, you can specify it here instead of host, ex.: /var/run/mysqld/mysqld.sock","Puede especificar el puerto del servidor, por ejemplo. localhost:3307<br>Si no está usando el socket UNIX por defecto, puede especificarlo aquí en lugar de host, por ejemplo: /var/run/(0)[video] qld/(0)[video] qld.sock"
+"You can specify server port, ex.: 127.0.0.1:3307<br>If you are not using default UNIX socket, you can specify it here instead of host, ex.: /var/run/mysqld/mysqld.sock","Puede especificar el puerto del servidor, por ejemplo: 127.0.0. :3307<br>Si no está usando el socket UNIX por defecto, puede especificarlo aquí en lugar de host, por ejemplo: /var/run/.Uqld/)[video] qld.sock"
 "You can specify server port, ex.: localhost:5432","Puede especificar el puerto del servidor, por ejemplo: localhost:5432"

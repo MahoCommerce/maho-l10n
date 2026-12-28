@@ -96,6 +96,7 @@
 "Could not add the test email to the queue. Please check the error logs.","Impossibile aggiungere l'email di prova alla coda. Si prega di controllare i registri degli errori."
 "Could not open a connection for ""%s"".","Impossibile aprire una connessione per ""%s""."
 "Could not write sanitized SVG file.","Impossibile scrivere il file SVG sanificato."
+"Could not write the image file.","Impossibile scrivere il file immagine."
 "Countries Options","Opzioni Paesi"
 "Country","Paese"
 "Create Store","Crea Negozio"

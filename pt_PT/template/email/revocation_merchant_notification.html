@@ -1,4 +1,4 @@
-<!--@subject Nova solicitação de revogação #{{var request_id}} (referência do pedido {{var order_reference}}) @-->
+<!--@subject Novo pedido de livre resolução #{{var request_id}} (referência da encomenda {{var order_reference}}) @-->
 <!--@vars
 {"htmlescape var=$customer_name":"Customer Name",
 "htmlescape var=$customer_email":"Customer Email",
@@ -15,21 +15,21 @@
 <!--@type builder @-->
 
 <h1>Novo pedido de revogação</h1>
-<p>Um consumidor usou o botão de revogação em {{var store.getFrontendName()}}.</p>
+<p>Um consumidor utilizou o botão de livre resolução em {{var store.getFrontendName()}}.</p>
 <div data-type="maho-columns" data-preset="2-equal" data-background="muted">
     <div data-type="maho-column">
-        <h4>Pedir</h4>
+        <h4>Pedido</h4>
         <p><strong>Número de referência:</strong> #{{var request_id}}<br><strong>Recebido em:</strong> {{var received_store}}<br>{{var received_utc}}</p>
     </div>
     <div data-type="maho-column">
-        <h4>Cliente</h4>
-        <p><strong>Nome:</strong> {{htmlescape var=$customer_name}}<br><strong>Email:</strong> {{htmlescape var=$customer_email}}<br><strong>Pedido de referência (como digitado):</strong> {{htmlescape var=$order_reference}}<br>{{depend order_increment_id}}<strong>Ordem correspondida:</strong> #{{var order_increment_id}}<br>{{/depend}}<strong>Verificada (sessão autenticada):</strong> {{var verified_label}}</p>
+        <h4>Consumidor</h4>
+        <p><strong>Nome:</strong> {{htmlescape var=$customer_name}}<br><strong>E-mail:</strong> {{htmlescape var=$customer_email}}<br><strong>Referência da encomenda (tal como introduzida):</strong> {{htmlescape var=$order_reference}}<br>{{depend order_increment_id}}<strong>Encomenda correspondente:</strong> #{{var order_increment_id}}<br>{{/depend}}<strong>Verificado (sessão autenticada):</strong> {{var verified_label}}</p>
     </div>
 </div>
 <p>{{depend reason}}</p>
-<p><strong>Reason dado (voluntário):</strong><br>{{htmlescape var=$reason}}</p>
+<p><strong>Motivo indicado (voluntário):</strong><br>{{htmlescape var=$reason}}</p>
 <p>{{/depend}}</p>
 <p>{{depend suppressed}}</p>
-<p><strong>Nota:</strong> o limite de taxa de destino parou o recebimento de e-mail para o cliente, de modo que o cliente não o recebeu. Revise o pedido no painel de administração e envie o e-mail novamente após o teste.</p>
+<p><strong>Nota:</strong> o limite de envios por destinatário bloqueou o e-mail de receção para o cliente, pelo que o cliente não o recebeu. Analise o pedido no painel de administração e volte a enviar o e-mail após a triagem.</p>
 <p>{{/depend}}</p>
-<p>Para revisar e processar esta solicitação, vá a <strong>Vendas &gt; Solicitações de revogação</strong> no painel de administração.</p>
+<p>Para analisar e processar este pedido, vá a <strong>Vendas &gt; Pedidos de livre resolução</strong> no painel de administração.</p>

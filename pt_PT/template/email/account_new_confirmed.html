@@ -1,4 +1,4 @@
-<!--@subject Bem-vindo, {{var customer.name}}! @-->
+<!--@subject Damos-lhe as boas-vindas, {{var customer.name}}! @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -8,14 +8,14 @@
 @-->
 <!--@type builder @-->
 
-<h1>Bem-vindo(a), {{htmlescape var=$customer.name}}</h1>
-<p>Para entrar, clique em Iniciar Sessão ou em Minha Conta no topo de cada página da nossa loja. Em seguida, digite seu e-mail e sua senha.</p>
-<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Ir para Minha conta</a></p>
-<h3>Na sua conta, você pode</h3>
+<h1>Damos-lhe as boas-vindas, {{htmlescape var=$customer.name}}</h1>
+<p>Para iniciar sessão, clique em Iniciar sessão ou em A minha conta no topo de qualquer página da nossa loja. Em seguida, introduza o seu e-mail e a sua palavra-passe.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Ir para A minha conta</a></p>
+<h3>Na sua conta, pode</h3>
 <ul>
     <li><p>Verificação rápida</p></li>
-    <li><p>Verifique a situação dos seus pedidos e veja seus pedidos anteriores</p></li>
-    <li><p>Altere as informações da sua conta e senha</p></li>
-    <li><p>Mantenha mais do que um endereço, para enviar à família e amigos</p></li>
+    <li><p>Consultar o estado das suas encomendas e ver as encomendas anteriores</p></li>
+    <li><p>Alterar os dados da sua conta e a sua palavra-passe</p></li>
+    <li><p>Guardar mais do que uma morada, para enviar a familiares e amigos</p></li>
 </ul>
-<p>Se tiver uma pergunta, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>
+<p>Se tiver alguma questão, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue-nos para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

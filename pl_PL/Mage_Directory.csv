@@ -21,7 +21,7 @@
 "Close","Zamknij"
 "Connection Timeout in Seconds","Limit czasu połączenia w sekundach"
 "Countries","Kraje"
-"Country","W związku z powyższym Komisja stwierdza, że w okresie objętym dochodzeniem przeglądowym przywóz produktu objętego postępowaniem z ChRL nie mógł zostać objęty środkami antydumpingowymi."
+"Country","Kraj"
 "Country and Format Type combination should be unique","Kombinacja kraju i formatu powinna być unikalna"
 "Country API","API kraju"
 "Country code '%s' not found in database","Nie znaleziono kodu kraju '%s' w bazie danych"

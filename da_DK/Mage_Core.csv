@@ -96,6 +96,7 @@
 "Could not add the test email to the queue. Please check the error logs.","Kunne ikke tilføje test e-mail til køen. Tjek venligst fejlloggerne."
 "Could not open a connection for ""%s"".","Kunne ikke åbne en forbindelse for ""%s""."
 "Could not write sanitized SVG file.","Kunne ikke skrive sanitized SVG fil."
+"Could not write the image file.","Kunne ikke skrive billedfilen."
 "Countries Options","Lande Indstillinger"
 "Country","Land"
 "Create Store","Opret Butik"

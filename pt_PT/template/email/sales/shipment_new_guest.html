@@ -1,4 +1,4 @@
-<!--@subject {{var store.getFrontendName()}}: Remessa # {{var shipment.increment_id}} para o Pedido # {{var order.increment_id}} @-->
+<!--@subject {{var store.getFrontendName()}}: Envio # {{var shipment.increment_id}} da encomenda # {{var order.increment_id}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -17,8 +17,8 @@
 @-->
 <!--@type builder @-->
 
-<h1>Seu pedido está a caminho</h1>
-<p>Enviamos o envio <strong>#{{var shipment.increment_id}}</strong> para o seu pedido <strong>#{{var order.increment_id}}</strong>.</p>
+<h1>A sua encomenda está a caminho</h1>
+<p>Expedimos o envio <strong>#{{var shipment.increment_id}}</strong> para a sua encomenda <strong>#{{var order.increment_id}}</strong>.</p>
 <p>{{if comment}}</p>
 <blockquote><p>{{var comment}}</p></blockquote>
 <p>{{/if}}</p>
@@ -27,18 +27,18 @@
 <p>{{block type='core/template' area='frontend' template='email/order/shipment/track.phtml' shipment=$shipment order=$order}}</p>
 <div data-type="maho-columns" data-preset="2-equal" data-background="muted">
     <div data-type="maho-column">
-        <h4>Enviar conta para:</h4>
+        <h4>Faturar a</h4>
         <p>{{var order.billing_address.format('html')}}</p>
-        <h4>Forma de pagamento</h4>
+        <h4>Método de pagamento</h4>
         {{var payment_html}}
     </div>
     <div data-type="maho-column">
         <p>{{depend order.getIsNotVirtual()}}</p>
         <h4>Enviar para</h4>
         <p>{{var order.shipping_address.format('html')}}</p>
-        <h4>Forma de entrega</h4>
+        <h4>Método de envio</h4>
         <p>{{var order.shipping_description}}</p>
         <p>{{/depend}}</p>
     </div>
 </div>
-<p>Se você tem uma pergunta sobre seu pedido, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>
+<p>Se tiver alguma questão sobre a sua encomenda, escreva-nos para <a href="mailto:{{var store_email}}">{{var store_email}}</a>{{depend store_phone}} ou ligue-nos para <a href="tel:{{var phone}}">{{var store_phone}}</a>{{/depend}}.</p>

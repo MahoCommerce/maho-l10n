@@ -1,4 +1,4 @@
-<!--@subject Link de login para {{var customer.name}} @-->
+<!--@subject Link de início de sessão para {{var customer.name}} @-->
 <!--@vars
 {"store url=\"\"":"Store Url",
 "var logo_url":"Email Logo Image Url",
@@ -8,8 +8,8 @@
 @-->
 <!--@type builder @-->
 
-<h1>Faça o login na sua conta</h1>
-<p>Olá {{htmlescape var=$customer.name}}, você pediu um link de login para sua conta.</p>
-<p>Clique no botão para entrar.</p>
-<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}">Entrar na sua conta</a></p>
-<p>Se você não solicitou este link de login, ignore este e-mail.</p>
+<h1>Inicie sessão na sua conta</h1>
+<p>Olá, {{htmlescape var=$customer.name}}. Pediu um link para iniciar sessão na sua conta.</p>
+<p>Clique no botão para iniciar sessão.</p>
+<p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/magiclinklogin/" _query_token=$customer.rp_token}}">Iniciar sessão na sua conta</a></p>
+<p>Se não pediu este link, ignore este e-mail.</p>

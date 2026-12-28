@@ -8,7 +8,7 @@
 "Action","actie"
 "Available","Beschikbaar"
 "Available (UTC)","Beschikbaar (UTC)"
-"Back","Achterzijde"
+"Back","Terug"
 "Background message processing. Maho cron keeps one detached ""queue:work"" worker running per pool: a resident ""fast"" worker so short jobs never queue behind long ones, plus a ""slow"" catch-all started only while it has work. Both are respawned within a minute if they die. Pools are declared in config.xml under global/queue/pools.","Achtergrondbericht verwerking. Maho cron houdt een losse ""wachtrij:werk"" werknemer actief per pool: een ingezetene ""snel"" werker zo korte taken zo lang in de wachtrij staan nooit in de wachtrij plus een ""traag"" catch-all begon alleen terwijl het werkt. Beide worden binnen een minuut respawned als ze sterven. Pools worden in config.xml onder global/wachtrij/pools gedeclareerd."
 "Body (serialized)","Lichaam (serialiseerd)"
 "Claimed (UTC)","Claimed (UTC)"
